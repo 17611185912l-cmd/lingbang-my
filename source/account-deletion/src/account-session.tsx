@@ -1,7 +1,7 @@
 import { createContext, useContext, useState, type PropsWithChildren } from "react";
 export type DeletionScenario = "ready" | "blocked" | "submit-error" | "unknown" | "changed";
 type Phase = "original" | "deleted" | "new";
-type Session = { phase: Phase; epoch: number; showResult: boolean; signedOut: boolean; nickname: string; avatar: string | null; setAvatar: (value: string) => void; signOut: () => void; signIn: () => void; scenario: DeletionScenario; setScenario: (value: DeletionScenario) => void; completeDeletion: () => void; dismissResult: () => void; registerAgain: () => void; resetDemo: () => void };
+type Session = { phase: Phase; epoch: number; showResult: boolean; signedOut: boolean; nickname: string; avatar: string | null; signOut: () => void; signIn: () => void; scenario: DeletionScenario; setScenario: (value: DeletionScenario) => void; completeDeletion: () => void; dismissResult: () => void; registerAgain: () => void; resetDemo: () => void };
 const storageKey = "lingbang-account-deletion-standalone-v1";
 const Context = createContext<Session | null>(null);
 function readPhase(): Phase {
@@ -20,7 +20,7 @@ export function AccountSessionProvider({ children }: PropsWithChildren) {
     setPhase(next); setShowResult(result); setEpoch(value => value + 1);
   };
   return <Context.Provider value={{
-    phase, epoch, showResult, signedOut, nickname, avatar, setAvatar, scenario, setScenario,
+    phase, epoch, showResult, signedOut, nickname, avatar, scenario, setScenario,
     signOut: () => { setSignedOut(true); setShowResult(false); },
     signIn: () => setSignedOut(false),
     completeDeletion: () => { setNickname(""); setAvatar(null); change("deleted", true); },

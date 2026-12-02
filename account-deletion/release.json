@@ -1,8 +1,8 @@
 {
   "name": "领榜 · 个人中心与账号注销",
   "branch": "codex/account-deletion-20261202",
-  "baseCommit": "0668eb6854799256234865b4c4896fee3a1d442d",
-  "builtAt": "2026-12-02T05:46:43.530348+00:00",
+  "baseCommit": "0cbdbb19664d5fd03720d4b4a83e718c2d1352f1",
+  "builtAt": "2026-12-02T06:20:50.137847+00:00",
   "url": "https://17611185912l-cmd.github.io/lingbang-my/account-deletion/",
   "source": "source/account-deletion",
   "validation": [
@@ -14,8 +14,8 @@
     "assets/android/Keyboard.png": "6085e50be17ca2705b4351283187be2c5b01b58262c70b90d74b3376efb4adfe",
     "assets/android/Pixel10.png": "a87c1250ba20756f5d020b5351a7ae71d663dcfc64aca3a1cd56452e8a05233e",
     "assets/android/navigation-bar.svg": "077a782a3b6c2915fc518dfb4bba825c8c5861b2572f9522a7024902b9cb2850",
-    "assets/index-CiqCkXOr.css": "275c702d99c19edff1eca9c1c90d96fe1c913c20f1a5a4adccd1213a2007f6e5",
-    "assets/index-kxmL-Vb_.js": "8cb69d70f128851f0f8361a4f56d5e038aad014f28457be7671aa2b6c2e508f9",
+    "assets/index-BTfLd-2K.js": "073630ff7af29b33c4dd4d58faea86f6cfbda1fe87b8639a0250d77a11b677b9",
+    "assets/index-DEK4MCK0.css": "b89203b4f2ea5c680d0acc4b742d84c7af13d5d6940a230446cec2b035425b6e",
     "assets/invitation/bottom-tabs.svg": "30bf7279589b6a499ab6d125ce6a0fcd5c307efd0c2b33514c2349c3055adaed",
     "assets/invitation/creator.svg": "076f4384ab27dd1ed5b483a2728c219a3ba86007128f1834616adb51846416b2",
     "assets/invitation/header-background.svg": "5aac70d07bf580cdb74e8d74003e7980dc052630a9e24cc24e2b2912631c607d",
@@ -36,6 +36,8 @@
     "assets/settings/avatar.png": "7e0aa00a6a01c495d246e460058a801b14ae0867e611dec70421f303d4784e9b",
     "assets/status/ios-status-icons.svg": "40e218b274d0973d519b50f42884e6e05ef0f2b6a0e46e102fda54218784466d",
     "assets/status/status-icons.svg": "1a8bd4207cf34532ae514bdcdca693acc9a2b8ebc9d3182dc163c3e9ddcc4823",
-    "index.html": "0200651fca9bc28a7fc61cc3cdc8819ffcec031b03c22993fb2daeab607935b0"
-  }
+    "assets/support/customer-service-demo.png": "e1119f833683e53dd6dd5792bb049a14b41d61bbccff9411a2fb99a17694231b",
+    "index.html": "67895ebad3e5eeb6003adb35d9d37213cde561c0e660250f0e52b754b70dd576"
+  },
+  "customerServiceQr": "Demo only; official customer service QR has not been provided."
 }

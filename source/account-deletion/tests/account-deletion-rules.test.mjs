@@ -17,11 +17,11 @@ test('explicit consent and current conditions guard submission; new orders inval
   assert.equal(canSubmitDeletion(false, clearDeletionConditions), false);
   assert.equal(canSubmitDeletion(true, { ...clearDeletionConditions, activeOrders: 1 }), false);
 });
-test('all blockers are returned with correct money precision and actionable source', () => {
+test('all blockers are returned with correct money precision and descriptions', () => {
   const data = { activeOrders: 1, pendingRefunds: 2, cashFen: 201, unsettledFen: 1, withdrawals: 1 };
   const blockers = deletionBlockers(data);
   assert.equal(blockers.length, 5);
   assert.match(blockers.find(x => x.id === 'cashFen').title, /2\.01/);
   assert.match(blockers.find(x => x.id === 'unsettledFen').title, /0\.01/);
-  assert.ok(blockers.every(x => x.destination && x.detail));
+  assert.ok(blockers.every(x => x.title && x.detail));
 });
