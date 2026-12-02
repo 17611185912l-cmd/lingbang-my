@@ -72,8 +72,8 @@ export function AccountDeletion({ isCurrent }: { isCurrent: boolean }) {
           {blockers.length ? <>
             <ul className="deletion-blockers">{blockers.map(blocker => <li key={blocker.id}><strong>{blocker.title}</strong><p>{blocker.detail}</p></li>)}</ul>
             <div className="deletion-support" aria-label="联系客服">
-              <h4>有问题找客服</h4>
-              <p>扫描下方二维码，联系客服</p>
+              <h4>需要帮助？</h4>
+              <p>如对以上事项有疑问，可扫码联系客服。</p>
               <img src="/assets/support/customer-service-demo.png" alt="客服演示二维码" draggable={false} />
               <span>演示二维码</span>
             </div>
