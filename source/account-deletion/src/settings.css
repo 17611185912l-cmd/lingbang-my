@@ -1,0 +1,24 @@
+.settings-scroll.mobile-page { background: #f6f7f9; }
+.settings-page { container-type: inline-size; min-height: 100%; padding: 3.2% 3.2% calc(var(--mobile-safe-area-height) + 28px); background: #f6f7f9; color: #253d34; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+.settings-group { overflow: hidden; border-radius: 2.28cqw; background: #fff; }
+.settings-group + .settings-group { margin-top: 3.42cqw; }
+.settings-row { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 20px; width: 100%; min-height: 15.38cqw; padding: 0 5.7cqw; border: 0; background: transparent; color: #253d34; text-align: left; font: 400 3.99cqw/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+.settings-row + .settings-row::before { position: absolute; top: 0; right: 0; left: 5.7cqw; height: 1px; background: #e9eeeb; content: ""; }
+.settings-row > span:first-child { flex: none; }
+.settings-row-value { display: flex; min-width: 0; align-items: center; justify-content: flex-end; gap: 3.42cqw; color: #829189; }
+.settings-row svg { flex: none; width: 4.56cqw; height: 4.56cqw; color: #97aaa0; }
+.settings-avatar { display: block; width: 10.26cqw; height: 10.26cqw; border: 1px solid #e7eeea; border-radius: 50%; object-fit: cover; }
+.settings-avatar-empty { display: grid; place-items: center; background: #edf7f2; color: #6f9a86; }
+.settings-avatar-empty svg { width: 55%; height: 55%; }
+.settings-logout { display: block; width: 100%; min-height: 12.54cqw; margin-top: 17.1cqw; padding: 0 16px; border: 0; border-radius: 2.28cqw; color: #fff; background: #00a88e; font: 500 3.99cqw/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+.settings-logout:active { background: #008d77; }
+.settings-delete-entry { display: block; width: 100%; min-height: 12.54cqw; margin-top: 3.42cqw; padding: 0 16px; border: 0; border-radius: 2.28cqw; color: #d7645c; background: #fff; font: 500 3.99cqw/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+.settings-delete-entry:active { background: #fff5f3; }
+.settings-row:is(button):active { background: #f3f9f6; }
+.settings-sheet-content { padding: 0 22px 28px; color: #34503f; font: 14px/1.7 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+.settings-avatar-preview { display: block; width: 104px; height: 104px; margin: 5px auto 24px; border: 1px solid #e7eeea; border-radius: 50%; object-fit: cover; }
+.settings-avatar-preview.settings-avatar-empty { display: grid; }
+.settings-file-input { display: none; }
+.settings-logout-question { margin: 12px 0 8px; font-size: 17px; color: #253d34; }
+.settings-logout-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
+.settings-document-empty { margin: 18px 0 28px; text-align: center; color: #829189; font-size: 13px; }

@@ -1,0 +1,49 @@
+.personal-content { display: block; padding: 0; }
+.source-section { margin: 0; padding: 0; }
+.source-section img { display: block; width: 100%; height: auto; pointer-events: none; }
+.personal-card-title { margin: 0; font: 600 17px/24px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+.source-services, .source-creator { position: relative; }
+.source-card-title { position: absolute; top: 34px; left: 8.533333%; color: #172b3a; pointer-events: none; }
+.source-profile { position: relative; background: url('/assets/invitation/header-background.svg') bottom center / 100% auto no-repeat; }
+.profile-avatar-entry { position: absolute; top: 17.04545%; left: 4.533333%; display: grid; place-items: center; width: 13.333333%; aspect-ratio: 1; padding: 0; overflow: hidden; border: 2px solid white; border-radius: 50%; background: #edf7f2; color: #6f9a86; }
+.profile-avatar-entry img { width: 100%; height: 100%; object-fit: cover; }
+.profile-avatar-entry > svg { width: 55%; height: 55%; }
+.profile-identity { position: absolute; top: 18.5%; left: 21.45%; display: flex; align-items: center; gap: 9px; max-width: 43%; color: #172b3a; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+.profile-identity strong { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 22px; line-height: 28px; }
+.profile-identity > span { flex: none; padding: 2px 7px; border-radius: 6px; background: #eaf7f3; color: #007c6b; font-size: 12px; line-height: 22px; }
+.bottom-navigation { position: absolute; z-index: 14; inset: auto 0 0; height: 96px; background: white; pointer-events: none; }
+.bottom-navigation img { display: block; width: 100%; height: auto; }
+.bottom-order-item { position: absolute; top: 12px; left: 25%; width: 25%; display: flex; flex-direction: column; align-items: center; gap: 9px; color: #607284; font: 400 13px/16px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+.bottom-order-icon { display: block; width: 24px; height: 24px; }
+
+.flow-screen .personal-scroll.mobile-page { top: 0; bottom: 0; }
+.flow-screen .personal-content { padding-bottom: 96px; }
+.flow-fixed-header { background: #effbf7; }
+.profile-membership-status { position: absolute; top: 57px; left: 21.45%; display: flex; align-items: center; gap: 10px; color: #4e5f6f; font: 400 13px/20px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+.personal-invitation-entries { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 14px 18.77px 0; padding: 12px 8px; border-radius: 18px; background: #fff; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+.personal-invitation-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-width: 0; min-height: 80px; padding: 4px; border: 0; border-radius: 10px; background: transparent; color: #172b3a; font: 400 14px/21px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+.personal-invitation-entries img { display: block; width: 44px; height: 40px; object-fit: contain; pointer-events: none; }
+.promotion-entry-section { padding: 14px 18.77px 0; background: #f6f7f9; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+.promotion-entry-card { overflow: hidden; padding: 0 19px; border-radius: 18px; background: #fff; color: #173f37; }
+.promotion-entry-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.promotion-entry-heading { display: flex; flex: 1; align-items: center; gap: 12px; min-height: 40px; padding: 8px 0; border: 0; background: transparent; text-align: left; color: inherit; }
+.promotion-entry-chevron { flex: none; width: 18px; height: 18px; margin-left: auto; color: #91a8a5; }
+.promotion-entry-stats { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 8px 0 10px; border-top: 1px solid #edf2ee; }
+.promotion-entry-stats > div { position: relative; display: grid; gap: 4px; padding: 0 10px 0 4px; border: 0; background: transparent; text-align: left; color: #213e32; }
+.promotion-entry-stats > div + div { padding-left: 12px; border-left: 1px solid #edf2ee; }
+.promotion-entry-stats > div > dt { color: #809288; font-size: 11px; line-height: 17px; }
+.promotion-entry-stats > div > dd { font-size: 22px; line-height: 26px; font-weight: 600; }
+.promotion-entry-stats dd small { margin-left: 5px; color: #597364; font-size: 11px; font-weight: 400; }
+
+.personal-scroll.mobile-page { background: #f6f7f9; }
+.account-navigation > .personal-page-title { top: 73px; left: 50%; right: auto; width: 75px; height: 22px; transform: translateX(-50%); }
+.account-screen .flow-fixed-footer { bottom: 0; }
+.promotion-entry-stats dd { margin: 0; }
+.profile-member-action { display: flex; align-items: center; color: #93692e; font-size: 12px; }
+.profile-member-action svg { width: 12px; height: 12px; }
+.source-settings { position: relative; }
+.new-account-profile { display: flex; gap: 14px; align-items: flex-start; height: 131px; padding: 25px 23px; }
+.new-account-profile > svg { width: 54px; height: 54px; padding: 12px; border-radius: 50%; background: #eaf5ee; color: #79a18e; }
+.new-account-profile strong { display: inline-block; margin-right: 8px; font-size: 22px; }
+.new-account-profile span { padding: 4px 7px; background: #e7f5f1; color: #008b73; border-radius: 5px; font-size: 12px; }
+.guest-personal { padding-bottom: calc(var(--mobile-safe-area-height) + 96px); }

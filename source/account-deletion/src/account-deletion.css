@@ -1,0 +1,75 @@
+.account-page { min-height: 100%; padding: 20px 19px calc(var(--mobile-safe-area-height) + 26px); background: #f6f7f9; color: #253d34; font: 14px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+.account-loading { display: grid; place-items: center; height: 100%; background: #f6f7f9; color: #8a9b90; font-size: 13px; }
+.account-page h2, .account-page h3, .deletion-sheet h3 { margin: 0; font-weight: 600; }
+.account-page button, .deletion-sheet button { font-family: inherit; cursor: pointer; }
+.account-page button:disabled, .deletion-sheet button:disabled { cursor: default; opacity: .42; }
+.account-intro { margin: 0 2px 18px; }
+.account-intro h2 { font-size: 23px; line-height: 32px; }
+.account-intro > p { margin: 6px 0 0; font-size: 12px; color: #829189; }
+.account-card { margin-bottom: 14px; padding: 17px 18px; border-radius: 16px; background: #fff; }
+.account-card h3 { font-size: 15px; }
+.account-subtle { margin: 10px 0 0; color: #8a9890; font-size: 12px; line-height: 1.7; }
+.account-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.account-card-heading > span { font-size: 11px; }
+.checks-clear { color: #159b7c; }
+.has-issues { color: #b47b39; }
+.account-menu-row { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 50px; padding: 0; border: 0; background: transparent; font-size: 15px; color: #263e34; text-align: left; }
+.account-menu-row svg { width: 17px; color: #9caea6; }
+.about-brand { padding: 48px 0 38px; text-align: center; }
+.about-brand h2 { color: #007f6c; font-size: 36px; letter-spacing: 3px; }
+.about-brand p { margin: 10px 0 0; font-size: 12px; color: #97a39b; }
+.account-group-label { margin-bottom: 4px !important; color: #8c9c92; font-size: 11px; font-weight: 400 !important; }
+.about-caption { text-align: center; }
+.deletion-identity > div:first-child { display: flex; align-items: center; gap: 8px; }
+.deletion-identity svg { color: #719785; }
+.deletion-identity strong { font-size: 15px; }
+.deletion-identity > div > span { margin-left: auto; font-size: 13px; color: #87988d; }
+.deletion-identity > p { margin: 10px 0 0; font-size: 12px; color: #82948a; }
+.deletion-checks p { display: flex; gap: 7px; margin: 8px 0 0; font-size: 12px; color: #788d80; }
+.deletion-checks svg { flex: none; width: 15px; height: 19px; color: #39a98c; }
+.deletion-entitlements { margin: 11px 0 0; font-size: 12px; }
+.deletion-entitlements > div { display: flex; gap: 10px; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f1f4f2; }
+.deletion-entitlements dt { color: #86958b; }
+.deletion-entitlements dd { margin: 0; text-align: right; }
+.deletion-consequences ul { margin: 10px 0; padding-left: 16px; font-size: 12px; line-height: 1.9; }
+.deletion-consequences > p { margin: 8px 0 0; color: #87968c; font-size: 11px; line-height: 1.8; }
+.deletion-consent { display: flex; align-items: flex-start; gap: 9px; margin: 18px 2px; color: #718478; font-size: 12px; }
+.deletion-consent input { flex: none; width: 17px; height: 17px; margin: 2px 0 0; accent-color: #00a88e; }
+.account-primary, .account-secondary, .account-danger { display: block; width: 100%; min-height: 46px; padding: 12px 10px; border: 0; border-radius: 9px; font: 500 14px/22px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+.account-primary { color: #fff; background: #00a88e; }
+.account-secondary { color: #4d6b5c; background: #eef4f0; }
+.account-danger { color: #fff; background: #d7645c; }
+.account-primary:not(:disabled):active { background: #008d77; }
+.account-prototype-note { margin: 12px 0 0; text-align: center; font-size: 10px; color: #a3ada6; line-height: 1.6; }
+.account-error { margin: 10px 0; color: #be5b4e; font-size: 12px; line-height: 1.7; }
+.deletion-blockers { margin: 0; padding: 0; list-style: none; }
+.deletion-blockers li { display: flex; align-items: center; gap: 12px; padding: 11px 0; }
+.deletion-blockers li + li { border-top: 1px solid #f0f3f1; }
+.deletion-blockers strong { font-size: 12px; font-weight: 500; }
+.deletion-blockers p { margin: 3px 0 0; font-size: 11px; color: #96a096; }
+.deletion-blockers button { display: flex; align-items: center; flex: none; margin-left: auto; padding: 8px 0 8px 8px; border: 0; color: #00a083; background: none; font-size: 11px; }
+.deletion-blockers button svg { width: 12px; height: 12px; }
+.account-text-button { border: 0; background: none; color: #7e9385; font-size: 12px; }
+.account-text-button { display: block; margin: 15px auto 0; padding: 5px 12px; }
+.deletion-sheet { position: relative; padding: 0 22px 28px; color: #34503f; font: 13px/1.85 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+.deletion-sheet > p { margin: 10px 0; }
+.deletion-sheet-close { position: absolute; top: 0; right: 15px; display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 50%; background: #f3f6f4; color: #82968b; }
+.deletion-sheet:has(.deletion-sheet-close) > p:first-of-type, .deletion-sheet:has(.deletion-sheet-close) > h3 { padding-right: 30px; }
+.deletion-warning-icon { width: 30px; height: 30px; margin-bottom: 4px; color: #c69651; }
+.deletion-final-impact { padding: 10px 13px; margin: 15px 0; border-radius: 8px; background: #fbf4ee; color: #9a7860; font-size: 12px; }
+.deletion-final-impact p { margin: 3px 0; }
+.deletion-final-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 25px; }
+.deletion-processing { padding: 25px 0; text-align: center; }
+.deletion-processing p { color: #91a195; font-size: 12px; }
+.account-spinner { display: inline-block; width: 29px; height: 29px; margin-bottom: 15px; border: 3px solid #e4eee8; border-top-color: #00a88e; border-radius: 50%; animation: account-spin .8s linear infinite; }
+@keyframes account-spin { to { transform: rotate(360deg); } }
+.deletion-result { padding-top: 110px; text-align: center; }
+.deletion-result > svg { width: 59px; height: 59px; color: #00a88e; margin-bottom: 23px; }
+.deletion-result h2 { font-size: 24px; }
+.deletion-result > p { font-size: 12px; }
+.deletion-result .account-primary { margin-top: 35px; }
+.guest-profile { padding: 32px 12px; text-align: center; margin-bottom: 24px; }
+.guest-profile > svg { width: 42px; height: 42px; padding: 12px; box-sizing: content-box; background: #e9f3ed; border-radius: 50%; color: #90a899; }
+.guest-profile h2 { margin-top: 18px; font-size: 23px; }
+.guest-profile p { margin: 8px 0 20px; color: #93a197; font-size: 12px; }
+@media (prefers-reduced-motion: reduce) { .account-spinner { animation-duration: 2s; } }

@@ -2,7 +2,7 @@
 
 固定公开预览：https://17611185912l-cmd.github.io/lingbang-my/创客中心_新平台.html
 
-发布来源：`codex/personal-center-2.0-20261122` 分支根目录（基于原创客中心分支保留已有站点）。创客中心固定发布到 `lingbang-my`，不得替换为 `lingbang-guanli`。
+发布来源：`codex/account-deletion-20261202` 分支根目录（基于原创客中心分支保留已有站点）。创客中心固定发布到 `lingbang-my`，不得替换为 `lingbang-guanli`。
 
 当前版本：1.8（2026-10-30）。更新个人中心与创客中心设计、账单分润文案和手机号脱敏，支持账单开始／结束日期与业务分类叠加筛选；分类数量随日期范围更新，包含首尾日期，支持单边日期与清空。
 
@@ -17,3 +17,9 @@
 新增个人中心、会员、推广及抵用券、邀请海报、加盟申请和随页面联动的原型说明。当前为2026-11-27工作版，说明修订r5；邀请用户列表仅展示姓名、脱敏手机号和注册时间，不显示头像和状态。
 
 静态页面：`personal-center-2.0/`；可构建源码：`source/personal-center-2.0/`。源码目录执行`npm ci && npm run build:pages`重新生成。此新增页面不替换现有创客中心首页和历史页面。
+
+## 个人中心设置与账号注销
+
+公开预览：https://17611185912l-cmd.github.io/lingbang-my/account-deletion/
+
+独立原型包含个人中心、头像进入设置、退出账号、注销条件检查、确认及结果演示。所有操作均为本地模拟。静态页面位于 `account-deletion/`，可构建源码位于 `source/account-deletion/`；在源码目录执行 `npm ci && npm run build:pages` 生成 Pages 构建产物。
