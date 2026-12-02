@@ -1,8 +1,8 @@
 {
   "name": "领榜 · 个人中心与账号注销",
   "branch": "codex/account-deletion-20261202",
-  "baseCommit": "2ff0fdabf9228f26e2826ddf81ef0cc39ec55fb8",
-  "builtAt": "2026-12-02T06:58:41.573280+00:00",
+  "baseCommit": "3424a932938d7eedc2be81d8356f65d3b8860a80",
+  "builtAt": "2026-12-02T07:21:17.135911+00:00",
   "url": "https://17611185912l-cmd.github.io/lingbang-my/account-deletion/",
   "source": "source/account-deletion",
   "validation": [
@@ -15,7 +15,7 @@
     "assets/android/Pixel10.png": "a87c1250ba20756f5d020b5351a7ae71d663dcfc64aca3a1cd56452e8a05233e",
     "assets/android/navigation-bar.svg": "077a782a3b6c2915fc518dfb4bba825c8c5861b2572f9522a7024902b9cb2850",
     "assets/index-DEK4MCK0.css": "b89203b4f2ea5c680d0acc4b742d84c7af13d5d6940a230446cec2b035425b6e",
-    "assets/index-ywlyG7tm.js": "436df29608ff73ef1899f48690176b462498d1a22ef03ecb2f3c663657e9633b",
+    "assets/index-DFLx32XF.js": "fa42a4683ac114d03c7dcde66a59de6d143625b0b3403e3e0903adc5fbb25e5d",
     "assets/invitation/bottom-tabs.svg": "30bf7279589b6a499ab6d125ce6a0fcd5c307efd0c2b33514c2349c3055adaed",
     "assets/invitation/creator.svg": "076f4384ab27dd1ed5b483a2728c219a3ba86007128f1834616adb51846416b2",
     "assets/invitation/header-background.svg": "5aac70d07bf580cdb74e8d74003e7980dc052630a9e24cc24e2b2912631c607d",
@@ -37,7 +37,7 @@
     "assets/status/ios-status-icons.svg": "40e218b274d0973d519b50f42884e6e05ef0f2b6a0e46e102fda54218784466d",
     "assets/status/status-icons.svg": "1a8bd4207cf34532ae514bdcdca693acc9a2b8ebc9d3182dc163c3e9ddcc4823",
     "assets/support/customer-service-demo.png": "e1119f833683e53dd6dd5792bb049a14b41d61bbccff9411a2fb99a17694231b",
-    "index.html": "b8b67dfae99e9a38ebef2c719d08d6715de6a7233c4092430e95ed01751752d6"
+    "index.html": "3999cfa95618c8c9cd4e35a18958b51a9bb879352386c334011cac5f8c478629"
   },
   "customerServiceQr": "Demo only; official customer service QR has not been provided."
 }
