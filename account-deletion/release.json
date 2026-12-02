@@ -1,8 +1,8 @@
 {
   "name": "领榜 · 个人中心与账号注销",
   "branch": "codex/account-deletion-20261202",
-  "baseCommit": "3424a932938d7eedc2be81d8356f65d3b8860a80",
-  "builtAt": "2026-12-02T07:21:17.135911+00:00",
+  "baseCommit": "42e24a3b4bd8b398344e2e5092eadabe1991df2d",
+  "builtAt": "2026-12-02T08:26:01.011335+00:00",
   "url": "https://17611185912l-cmd.github.io/lingbang-my/account-deletion/",
   "source": "source/account-deletion",
   "validation": [
@@ -14,8 +14,8 @@
     "assets/android/Keyboard.png": "6085e50be17ca2705b4351283187be2c5b01b58262c70b90d74b3376efb4adfe",
     "assets/android/Pixel10.png": "a87c1250ba20756f5d020b5351a7ae71d663dcfc64aca3a1cd56452e8a05233e",
     "assets/android/navigation-bar.svg": "077a782a3b6c2915fc518dfb4bba825c8c5861b2572f9522a7024902b9cb2850",
-    "assets/index-DEK4MCK0.css": "b89203b4f2ea5c680d0acc4b742d84c7af13d5d6940a230446cec2b035425b6e",
-    "assets/index-DFLx32XF.js": "fa42a4683ac114d03c7dcde66a59de6d143625b0b3403e3e0903adc5fbb25e5d",
+    "assets/index-B6zR1Efd.css": "ebb4cccd286cd9e99a75230e529d32b9974481b95cf7ca070195541d95a5e4c5",
+    "assets/index-BT0ri_BY.js": "b31d28e6fa25b6201ec0efcd010aba92b10b2cbd8289fc8dadc22249478a8454",
     "assets/invitation/bottom-tabs.svg": "30bf7279589b6a499ab6d125ce6a0fcd5c307efd0c2b33514c2349c3055adaed",
     "assets/invitation/creator.svg": "076f4384ab27dd1ed5b483a2728c219a3ba86007128f1834616adb51846416b2",
     "assets/invitation/header-background.svg": "5aac70d07bf580cdb74e8d74003e7980dc052630a9e24cc24e2b2912631c607d",
@@ -31,13 +31,15 @@
     "assets/personal-centers/partner.png": "b5baeb0433961eaadc6fd5d3e33e579bf2f0020b639ddf7f87352fc7350e26ad",
     "assets/personal-invitations/parent.png": "9cdce6bb071f6e9ddf48006811dc8eb4e2d21e46c4dfde5db817cbea108cd90f",
     "assets/personal-invitations/teacher.png": "810e0222187b2f9fbc74eb6080301e77b20503c636d5318e328a6d6426b82a67",
+    "assets/prototype-requirements-document-Jc7D4WZ_.js": "faf2f5927753507906bf26cb69bfd82f00f4f2da529e0f608a2d6dd1b448f4d0",
     "assets/roboto-latin-500-normal-7RbcRiD8.woff2": "5bcc3aa180e7f26f643cd5b2621cd7c2de193d0661d913a94afd3d4881a7a34b",
     "assets/roboto-latin-500-normal-DQZyH_nt.woff": "b9c3346f0ae869eee449c94a182d90b100f253d916827785577887d03eff51db",
     "assets/settings/avatar.png": "7e0aa00a6a01c495d246e460058a801b14ae0867e611dec70421f303d4784e9b",
     "assets/status/ios-status-icons.svg": "40e218b274d0973d519b50f42884e6e05ef0f2b6a0e46e102fda54218784466d",
     "assets/status/status-icons.svg": "1a8bd4207cf34532ae514bdcdca693acc9a2b8ebc9d3182dc163c3e9ddcc4823",
     "assets/support/customer-service-demo.png": "e1119f833683e53dd6dd5792bb049a14b41d61bbccff9411a2fb99a17694231b",
-    "index.html": "3999cfa95618c8c9cd4e35a18958b51a9bb879352386c334011cac5f8c478629"
+    "assets/领榜设置入口与账号注销需求-laezB0Xp.md": "eef7c82a220c451a9b85371b53d1218d07e7ee8bc3fe14b7b977a52e2f4ea1a0",
+    "index.html": "7e62b3c5950ef003f267a0b198901c4fa21b8f2ab5bd2cadc0e3a0fa9ca691cd"
   },
   "customerServiceQr": "Demo only; official customer service QR has not been provided."
 }

@@ -15,7 +15,7 @@
 .account-navigation-back { position: absolute; top: 68px; left: 12px; display: grid; place-items: center; width: 34px; height: 32px; padding: 0; border: 0; background: transparent; color: #172b3a; pointer-events: auto; }
 .account-navigation-back svg { width: 23px; height: 23px; }
 .account-demo-controls { position: fixed; z-index: 100; top: var(--account-tools-top, 16px); left: var(--account-tools-left, calc(50% + 236px)); font: 13px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
-.account-demo-menu { position: relative; }
+.account-demo-menu { position: relative; width: max-content; }
 .account-demo-menu summary { padding: 10px 16px; border: 1px solid #dfe5e2; border-radius: 10px; background: white; color: #50705e; cursor: pointer; }
 .account-demo-menu > div { position: absolute; z-index: 200; top: 50px; left: 0; width: 244px; padding: 16px; border: 1px solid #dfe9e2; border-radius: 10px; background: #fff; box-shadow: 0 8px 25px #234a3320; }
 .account-demo-menu label { display: block; font-size: 12px; color: #365943; }

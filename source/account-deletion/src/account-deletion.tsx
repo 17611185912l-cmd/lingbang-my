@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { CheckCircledIcon, ChevronRightIcon, Cross2Icon, ExclamationTriangleIcon, PersonIcon } from "@radix-ui/react-icons";
-import { BottomSheet, MobileScroll, useKeyboard } from "./mobile";
+import { BottomSheet, MobileScroll, useFlow, useKeyboard } from "./mobile";
 import { useAccountDemo, accountDateLabel } from "./account-demo";
 import { useAccountSession } from "./account-session";
 import { canSubmitDeletion, clearDeletionConditions, deletionBlockers, type DeletionConditions } from "./account-deletion-rules";
+import { useGuideScene, type GuideScene } from "./prototype-guide";
 import "./account-deletion.css";
 
 const maskedPhone = "138****8000"; // Explicit demo identity, never a submitted phone number.
@@ -30,6 +31,15 @@ export function AccountDeletion({ isCurrent }: { isCurrent: boolean }) {
   const timer = useRef<number | undefined>(undefined);
   const blockers = deletionBlockers(conditions);
   const membershipValid = expiresAt !== null && expiresAt > now;
+  const flow = useFlow();
+  let guideScene: GuideScene = "ready";
+  if (blockers.length) guideScene = scenario === "changed" ? "changed" : "blocked";
+  if (sheet) guideScene = "confirm";
+  if (sheet && error) guideScene = "failed";
+  if (submitting) guideScene = "submitting";
+  if (unknown) guideScene = "unknown";
+  useGuideScene(isCurrent && flow.current.id === "account-deletion" ? guideScene : null);
+
   useEffect(() => {
     window.clearTimeout(timer.current); busy.current = false;
     setSubmitting(false);

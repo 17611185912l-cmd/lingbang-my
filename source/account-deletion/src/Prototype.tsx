@@ -1,15 +1,28 @@
 import { useLayoutEffect } from "react";
 import { createPortal } from "react-dom";
 import { ChevronLeftIcon } from "@radix-ui/react-icons";
-import { FlowStack, useKeyboard, type FlowScreen } from "./mobile";
+import { FlowStack, useFlow, useKeyboard, type FlowScreen } from "./mobile";
 import { AboutLingbang, AccountDeletion, DeletionResult, GuestPersonal } from "./account-deletion";
 import { PersonalBottomNavigation, PersonalHome } from "./personal-center";
 import { SettingsPage } from "./settings";
 import { AccountSessionProvider, useAccountSession, type DeletionScenario } from "./account-session";
 import { AccountDemoProvider, useAccountDemo } from "./account-demo";
+import { PrototypeGuide, PrototypeGuideProvider, useGuideScene, type GuideScene } from "./prototype-guide";
 import "./account-deletion.css";
 
+const guideByScreen: Record<string, GuideScene | undefined> = {
+  personal: "personal",
+  settings: "settings",
+  "deletion-result": "deletion-result",
+};
+
 function Navigation({ title, onBack }: { title?: string; onBack?: () => void }) {
+  const { current } = useFlow();
+  const { phase } = useAccountSession();
+  const guideScene = current.id === "personal-guest" && phase === "deleted"
+    ? "deleted" : guideByScreen[current.id] ?? "scope";
+  useGuideScene(current.id === "account-deletion" ? null : guideScene);
+
   return <div className="account-navigation" aria-label={title ?? "个人中心"}>
     {onBack && <button className="account-navigation-back" onClick={onBack} aria-label="返回上一页"><ChevronLeftIcon /></button>}
     {title ? <h1>{title}</h1> : <img className="personal-page-title" src="/assets/invitation/page-title.svg" alt="个人中心" draggable={false} />}
@@ -73,7 +86,7 @@ function DemoControls() {
       root.style.removeProperty("--account-tools-top");
     };
   }, []);
-  return createPortal(<aside className="account-demo-controls" aria-label="注销演示设置">
+  return createPortal(<aside className="account-demo-controls" aria-label="原型工具">
     <details className="account-demo-menu"><summary>注销演示</summary><div>
       <label>演示场景<select aria-label="注销演示场景" value={session.scenario} onChange={event => { keyboard.hide(); session.setScenario(event.currentTarget.value as DeletionScenario); }}>
         {Object.entries({ ready: "符合注销条件", blocked: "订单与资金待处理", "submit-error": "注销提交失败", unknown: "注销结果待确认", changed: "提交时新增订单" }).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
@@ -83,6 +96,7 @@ function DemoControls() {
       <p>仅模拟账号注销，不影响真实账号</p>
       <button onClick={() => { keyboard.hide(); session.resetDemo(); }}>重置注销演示</button>
     </div></details>
+    <PrototypeGuide />
   </aside>, document.body);
 }
 function DeletionPrototype() {
@@ -93,5 +107,5 @@ function DeletionPrototype() {
   </AccountDemoProvider>;
 }
 export default function Prototype() {
-  return <AccountSessionProvider><DeletionPrototype /></AccountSessionProvider>;
+  return <AccountSessionProvider><PrototypeGuideProvider><DeletionPrototype /></PrototypeGuideProvider></AccountSessionProvider>;
 }
