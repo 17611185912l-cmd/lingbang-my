@@ -14,7 +14,7 @@
     "build": "tsc && vite build && node scripts/prepare-sites-build.mjs",
     "docs:build": "node scripts/build-prototype-docs.mjs",
     "docs:check": "node scripts/build-prototype-docs.mjs --check",
-    "test:business": "node --test tests/membership-invitation-rules.test.mjs",
+    "test:business": "node --test tests/*rules.test.mjs",
     "build:pages": "npm run build && node scripts/build-github-pages.mjs"
   },
   "dependencies": {

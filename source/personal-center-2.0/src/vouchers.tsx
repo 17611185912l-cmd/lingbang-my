@@ -16,7 +16,7 @@ export function VoucherList({ vouchers, emptyStatus = "unused" }: { vouchers: Vo
             <div className="voucher-value"><strong><small>¥</small>{voucher.amount}</strong><span>订单抵用券</span></div>
             <div className="voucher-card-info">
               <div><h3>邀请好友奖励</h3><span className="voucher-status-label">{voucherStatusLabels[status]}</span></div>
-              <p>{voucherUsageLabels[status]}</p>
+              <p>{status === "used" && voucher.usedFor === "membership" ? "已用于会员支付抵扣" : voucherUsageLabels[status]}</p>
               <p className="voucher-validity">有效期 <time dateTime={new Date(promotionTimestamp(voucher.issuedAt)).toISOString()}>{voucher.issuedAt}</time> - <time dateTime={new Date(voucher.expiresAt).toISOString()}>{voucherDateLabel(voucher.expiresAt)}</time></p>
               {voucher.usedAt !== undefined && <p className="voucher-used-at">使用时间 <time dateTime={new Date(voucher.usedAt).toISOString()}>{voucherDateLabel(voucher.usedAt)}</time></p>}
             </div>

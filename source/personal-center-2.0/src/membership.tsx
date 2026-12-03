@@ -1,4 +1,4 @@
-import { createContext, type PropsWithChildren, useContext, useEffect, useState } from "react";
+import { createContext, lazy, Suspense, type PropsWithChildren, useContext, useEffect, useState } from "react";
 import {
   CheckCircledIcon, ChevronRightIcon, ChatBubbleIcon,
   Share1Icon, SketchLogoIcon,
@@ -9,6 +9,9 @@ import { useInvitation } from "./invitation-context";
 import { promotionRules } from "./promotion-data";
 import { useGuideScene } from "./prototype-guide-context";
 import { membershipDays, membershipExpiry, membershipHasExpired } from "./membership-rules";
+import type { MemberPaymentScenario, PaymentReceipt } from "./member-payment";
+import { paymentMoney } from "./voucher-payment-rules";
+const MemberPayment = lazy(() => import("./member-payment").then(module => ({ default: module.MemberPayment })));
 
 export type Plan = "month" | "year";
 type Membership = { status: "inactive" | "active" | "expired"; expiresAt: number | null };
@@ -43,10 +46,15 @@ export function MemberBadge({ compact = false }: { compact?: boolean }) {
   return <span className={`member-badge${compact ? " is-compact" : ""}`}><SketchLogoIcon aria-hidden="true" />会员</span>;
 }
 
-export function MembershipProvider({ children }: PropsWithChildren) {
-  const [membership, setMembership] = useState<Membership>(initialMembership);
+export function MembershipProvider({ children, allowPreview = true }: PropsWithChildren<{ allowPreview?: boolean }>) {
+  const [membership, setMembership] = useState<Membership>(() => allowPreview ? initialMembership() : { status: "inactive", expiresAt: null });
   const [plan, setPlan] = useState<Plan>("month");
   const [sheet, showSheet] = useState<Sheet>(null);
+  const [selectingCoupon, setSelectingCoupon] = useState(false);
+  const [receipt, setReceipt] = useState<PaymentReceipt | null>(null);
+  const paymentParam = new URLSearchParams(window.location.search).get("payment");
+  const paymentScenario: MemberPaymentScenario = paymentParam === "failed" || paymentParam === "cancelled" ? paymentParam : "success";
+  const changeSheet = (next: Sheet) => { setSelectingCoupon(false); showSheet(next); };
   useEffect(() => {
     if (membership.status !== "active" || membership.expiresAt === null) return;
     const expiresAt = membership.expiresAt;
@@ -69,26 +77,20 @@ export function MembershipProvider({ children }: PropsWithChildren) {
   }, [membership.status, membership.expiresAt]);
   const choice = plans[plan];
   const active = membership.status === "active";
-  useGuideScene(sheet === "success" ? "purchase-success" : sheet === "support" ? "support" : "purchase", sheet !== null, { 所选方案: choice.title, 价格: `¥${choice.price}/${choice.unit}`, 会员状态: membership.status, 有效期: dateLabel(membership.expiresAt) || "尚未开通", 支付方式: "仅本地模拟，无真实扣费" }, "overlay");
-  const simulatePurchase = () => {
-    setMembership(current => ({ status: "active", expiresAt: membershipExpiry(Date.now(), current.status === "active" ? current.expiresAt : null, choice.days) }));
-    showSheet("success");
+  useGuideScene(sheet === "success" ? "purchase-success" : "support", sheet === "success" || sheet === "support", { 所选方案: choice.title, 价格: `¥${choice.price}/${choice.unit}`, 会员状态: membership.status, 有效期: dateLabel(membership.expiresAt) || "尚未开通", 实付金额: receipt ? `¥${paymentMoney(receipt.payableFen)}` : "无", 已用优惠券: `${receipt?.voucherIds.length ?? 0}张`, 支付方式: "仅本地模拟，无真实扣费" }, "overlay");
+  const simulatePurchase = (result: PaymentReceipt, paidAt: number) => {
+    setMembership(current => ({ status: "active", expiresAt: membershipExpiry(paidAt, current.status === "active" ? current.expiresAt : null, choice.days) }));
+    setReceipt(result); changeSheet("success");
   };
-  const title = sheet === "purchase" ? "确认开通会员" : sheet === "support" ? "专属 1v1 客服" : "会员已开通";
-  return <MemberContext.Provider value={{ membership, plan, setPlan, showSheet }}>
+  const title = sheet === "purchase" ? selectingCoupon ? "选择优惠券" : "确认开通会员" : sheet === "support" ? "专属 1v1 客服" : "会员已开通";
+  return <MemberContext.Provider value={{ membership, plan, setPlan, showSheet: changeSheet }}>
     {children}
-    <BottomSheet open={sheet !== null} onOpenChange={(open) => { if (!open) showSheet(null); }} title={title} description={sheet === "purchase" ? "确认会员方案与权益" : undefined} snap={0.48}>
-      <div className="member-sheet-content">
-        {sheet === "purchase" && <>
-          <div className="checkout-plan"><span>{choice.title}</span><strong>¥{choice.price}<small> / {choice.unit}</small></strong></div>
-          <div className="checkout-benefits"><span><CheckCircledIcon />发布定向需求</span><span><CheckCircledIcon />专属 1v1 客服</span></div>
-          <p>单次购买，到期不自动续费。{active ? "当前会员有效期将顺延。" : "开通后立即生效。"}</p>
-          <p className="prototype-notice">原型演示：模拟开通不会真实扣费，状态仅在本次预览中生效。</p>
-          <button className="member-primary" onClick={simulatePurchase}>模拟开通 · ¥{choice.price}</button>
-          <button className="member-text-button" onClick={() => showSheet(null)}>暂不开通</button>
-        </>}
+    <BottomSheet open={sheet !== null} onOpenChange={(open) => { if (!open) changeSheet(null); }} title={title} description={sheet === "purchase" ? selectingCoupon ? "选择本次会员支付使用的优惠券" : "确认会员方案与实付金额" : undefined} snap={sheet === "purchase" ? selectingCoupon ? 0.8 : 0.68 : 0.48}>
+      <div className={`member-sheet-content${selectingCoupon ? " is-selecting-coupon" : ""}`}>
+        {sheet === "purchase" && <Suspense fallback={<p role="status">加载支付信息…</p>}><MemberPayment key={plan} price={choice.price} title={choice.title} unit={choice.unit} active={active} selecting={selectingCoupon} scenario={paymentScenario} onSelecting={setSelectingCoupon} onSuccess={simulatePurchase} onCancel={() => changeSheet(null)} /></Suspense>}
         {sheet === "success" && <div className="membership-success">
           <CheckCircledIcon className="success-icon" /><h2>会员已开通</h2><p>有效期至 {dateLabel(membership.expiresAt)}</p>
+          {receipt && <p className="checkout-receipt">实付 ¥{paymentMoney(receipt.payableFen)}{receipt.voucherIds.length > 0 && ` · 优惠券抵扣 ¥${paymentMoney(receipt.discountFen)}`}</p>}
           <p className="prototype-notice">本次为原型模拟开通，未发生真实支付。</p>
           <button className="member-primary" onClick={() => showSheet(null)}>查看我的权益</button>
         </div>}

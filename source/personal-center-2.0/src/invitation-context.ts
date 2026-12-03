@@ -17,6 +17,7 @@ type InvitationState = {
   shareMiniProgram: () => void;
   savePoster: () => Promise<void>;
   saving: boolean;
+  redeemForMembership: (ids: string[], originalFen: number, at: number) => { error: string | null; discountFen: number; payableFen: number; voucherIds: string[] };
 };
 
 // Keep shared context outside component refresh boundaries so all screens use

@@ -345,3 +345,42 @@
 .voucher-empty h3 { margin: 0; color: #799081; font-size: 14px; font-weight: 500; line-height: 22px; }
 .voucher-empty p { margin-top: 7px; color: #a1aea4; font-size: 11px; line-height: 19px; }
 .phone-stage .device-screen .voucher-status-tabs button { cursor: pointer !important; }
+
+/* Membership checkout shares the issued voucher ledger with reward history. */
+.checkout-voucher-entry { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; padding: 17px 0; border: 0; border-bottom: 1px solid #edf0f2; background: none; color: #263d34; font-size: 14px; }
+.checkout-voucher-entry > span:last-child { display: flex; align-items: center; gap: 5px; color: #00967d; font-size: 12px; }
+.checkout-voucher-entry svg { width: 14px; height: 14px; }
+.checkout-amounts { margin: 14px 0 0; font-size: 13px; }
+.checkout-amounts > div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; }
+.checkout-amounts dt { color: #8a9b91; }
+.checkout-amounts dd { margin: 0; }
+.checkout-discount { color: #009b81; }
+.checkout-amounts .checkout-total { align-items: center; margin-top: 5px; padding-top: 12px; border-top: 1px solid #edf0f2; }
+.checkout-total dt { color: #263d34; }
+.checkout-total dd { color: #008b73; font-size: 25px; font-weight: 600; }
+.member-sheet-content p.checkout-renewal { margin: 10px 0; font-size: 11px; }
+.member-sheet-content .checkout-error { margin: 10px 0; color: #bb6452; font-size: 12px; }
+.member-sheet-content .checkout-receipt { color: #008b73; font-size: 13px; }
+.member-sheet-content button:disabled { opacity: .48; cursor: default !important; }
+.checkout-coupon-picker { display: flex; flex-direction: column; min-height: 0; }
+.checkout-return { display: inline-flex; align-items: center; align-self: flex-start; gap: 3px; margin: 0 0 12px; padding: 2px 0; border: 0; background: none; color: #758c7e; font-size: 12px; }
+.checkout-return svg { width: 14px; height: 14px; }
+.checkout-coupon-scroll.mobile-page { position: relative; inset: auto; height: 400px; max-height: 42dvh; flex: none; background: transparent; }
+.checkout-coupon-options { display: grid; gap: 10px; padding-bottom: 16px; }
+.checkout-coupon-none, .checkout-coupon-option { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 12px; border: 1px solid #e4ede7; border-radius: 12px; background: #fff; color: #365346; text-align: left; }
+.checkout-coupon-none { justify-content: space-between; font-size: 13px; }
+.checkout-coupon-none.is-selected, .checkout-coupon-option.is-selected { border-color: #19ae91; background: #f0faf5; }
+.checkout-coupon-option > strong { flex: none; min-width: 39px; color: #009d82; font-size: 27px; }
+.checkout-coupon-option > strong small { margin-right: 2px; font-size: 14px; }
+.checkout-coupon-info { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 4px; }
+.checkout-coupon-info b { font-size: 13px; font-weight: 500; }
+.checkout-coupon-info > span { color: #7f9688; font-size: 11px; }
+.checkout-coupon-info small { color: #98a79e; font-size: 9px; line-height: 15px; overflow-wrap: anywhere; }
+.checkout-choice-mark { display: grid; place-items: center; flex: none; width: 19px; height: 19px; border: 1px solid #ccddd1; border-radius: 50%; color: #fff; }
+.is-selected > .checkout-choice-mark { border-color: #00a88e; background: #00a88e; }
+.checkout-choice-mark svg { width: 13px; height: 13px; }
+.checkout-coupon-confirm { margin-top: 14px; }
+.checkout-unavailable-title { margin: 8px 0 0; color: #8d9f94; font-size: 12px; font-weight: 400; }
+.checkout-coupon-option.is-unavailable { background: #f8faf8; opacity: .65; }
+.member-sheet-content p.checkout-coupon-empty { padding: 20px 10px; color: #8b9b91; font-size: 12px; text-align: center; }
+.phone-stage .device-screen .checkout-voucher-entry, .phone-stage .device-screen .checkout-coupon-option, .phone-stage .device-screen .checkout-coupon-none, .phone-stage .device-screen .checkout-return { cursor: pointer !important; }

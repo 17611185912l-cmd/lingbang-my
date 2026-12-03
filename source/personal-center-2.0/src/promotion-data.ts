@@ -17,6 +17,16 @@ export type VoucherReward = RewardBase & {
   amount: number;
   expiresAt: number;
   usedAt?: number;
+  usedFor?: "membership";
+  templateId?: string;
+  voucherType?: "amount" | "times";
+  usage?: VoucherUsageSnapshot;
+};
+export type VoucherUsageSnapshot = {
+  orderScope: string[];
+  minSpend: number;
+  maxPerOrder: number;
+  withPromotion: boolean;
 };
 export type PromotionReward = (RewardBase & { type: "membership"; months: number }) | VoucherReward;
 export type VoucherStatus = "unused" | "used" | "expired";
@@ -33,6 +43,11 @@ export const promotionRules = {
   voucherAmount: 2,
   voucherValidityDays: 30,
 } as const;
+
+// Explicit local fixture, not a live admin configuration or production default.
+export const previewVoucherUsage: VoucherUsageSnapshot = {
+  orderScope: ["会员支付", "订单支付"], minSpend: 0, maxPerOrder: 1, withPromotion: false,
+};
 
 // Existing invitation labels use China time. Do not parse them in the host timezone.
 export function promotionTimestamp(value: string) {
@@ -75,6 +90,8 @@ export function buildPromotionPreview(users: InvitedUser[], usedVouchers: Record
     rewards.push({
       id: voucherId, type: "voucher", amount: promotionRules.voucherAmount,
       issuedAt: user.registeredAt, reason: `邀请 ${user.name} 注册`,
+      templateId: "demo-invite-amount", voucherType: "amount",
+      usage: { ...previewVoucherUsage, orderScope: [...previewVoucherUsage.orderScope] },
       expiresAt: promotionTimestamp(user.registeredAt) + promotionRules.voucherValidityDays * 86400000,
       usedAt: usedVouchers[voucherId] ? promotionTimestamp(usedVouchers[voucherId]) : undefined,
     });

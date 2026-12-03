@@ -4,10 +4,14 @@ export type GuideSceneId =
   | "personal-closed" | "personal-open"
   | "membership-inactive" | "membership-active" | "membership-expired"
   | "purchase" | "purchase-success" | "support"
+  | "purchase-coupons" | "purchase-processing" | "purchase-feedback"
   | "promotion-users" | "promotion-rewards"
   | "voucher-history-used" | "voucher-history-expired"
   | "poster-parent" | "poster-teacher" | "poster-partner"
-  | "application-regional" | "application-campus";
+  | "application-regional" | "application-campus"
+  | "about" | "deletion-notice" | "deletion-blocked"
+  | "deletion-confirm" | "deletion-processing" | "deletion-unknown"
+  | "deletion-result" | "personal-guest" | "guest-registration";
 export type GuideFacts = Record<string, string | number>;
 export type GuideScene = { id: GuideSceneId; facts: GuideFacts; layer: "page" | "overlay" };
 export const PrototypeGuideContext = createContext<{

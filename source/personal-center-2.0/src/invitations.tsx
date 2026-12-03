@@ -5,6 +5,7 @@ import { examplePromotionData, getVoucherStatus, membershipInviteProgress, promo
 import { InvitationContext, useInvitation, type InvitationType } from "./invitation-context";
 import { VoucherList } from "./vouchers";
 import { useGuideScene } from "./prototype-guide-context";
+import { redeemMembershipVouchers } from "./voucher-payment-rules";
 
 function GiftIcon() {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 11h16v10H4zM3 7h18v4H3zM12 7v14" /><path d="M12 7H8a2.5 2.5 0 1 1 2.5-2.5L12 7Zm0 0h4a2.5 2.5 0 1 0-2.5-2.5L12 7Z" /></svg>;
@@ -15,15 +16,26 @@ const invitations = {
   teacher: { tab: "老师入驻", name: "老师", title: "邀请老师入驻", poster: "/assets/invitations/teacher.svg", icon: "/assets/personal-invitations/teacher.png" },
   partner: { tab: "合伙人招募", name: "合伙人", title: "邀请合伙人", poster: "/assets/invitations/partner.svg", icon: "/assets/personal-centers/partner.png" },
 };
-export function InvitationProvider({ children }: PropsWithChildren) {
+export function InvitationProvider({ children, empty = false }: PropsWithChildren<{ empty?: boolean }>) {
   const [selected, select] = useState<InvitationType>("parent");
   const [posterOpen, setPosterOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
-  const { invitedUsers, rewards, rewardMonths, voucherAmount } = examplePromotionData;
+  const { invitedUsers, rewardMonths, voucherAmount } = empty ? { invitedUsers: [], rewardMonths: 0, voucherAmount: 0 } : examplePromotionData;
+  const [rewards, setRewards] = useState<PromotionReward[]>(() => empty ? [] : examplePromotionData.rewards);
+  const rewardsRef = useRef(rewards);
   const [now, setNow] = useState(Date.now);
   const vouchers = rewards.filter((reward): reward is VoucherReward => reward.type === "voucher");
   const voucherSummary = summarizeVouchers(vouchers, now);
+  const redeemForMembership = (ids: string[], originalFen: number, at: number) => {
+    const result = redeemMembershipVouchers(rewardsRef.current, ids, originalFen, at);
+    if (!result.error) {
+      rewardsRef.current = result.rewards;
+      setRewards(result.rewards);
+      setNow(at);
+    }
+    return result;
+  };
   // Refresh all coupon screens at the next deadline or when the tab resumes.
   useEffect(() => {
     const refresh = () => setNow(Date.now());
@@ -85,7 +97,7 @@ export function InvitationProvider({ children }: PropsWithChildren) {
       setSaving(false);
     }
   };
-  return <InvitationContext.Provider value={{ selected, select, eligibleCount: invitedUsers.length, invitedUsers, rewards, rewardMonths, voucherAmount, vouchers, voucherSummary, now, openPoster, shareMiniProgram, savePoster, saving }}>
+  return <InvitationContext.Provider value={{ selected, select, eligibleCount: invitedUsers.length, invitedUsers, rewards, rewardMonths, voucherAmount, vouchers, voucherSummary, now, openPoster, shareMiniProgram, savePoster, saving, redeemForMembership }}>
     {children}
     {message && <div className="invitation-toast" role="status">{message}</div>}
     <BottomSheet open={posterOpen} onOpenChange={setPosterOpen} title="选择邀请海报" snap={0.82}>
