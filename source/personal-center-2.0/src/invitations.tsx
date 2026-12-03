@@ -16,13 +16,13 @@ const invitations = {
   teacher: { tab: "老师入驻", name: "老师", title: "邀请老师入驻", poster: "/assets/invitations/teacher.svg", icon: "/assets/personal-invitations/teacher.png" },
   partner: { tab: "合伙人招募", name: "合伙人", title: "邀请合伙人", poster: "/assets/invitations/partner.svg", icon: "/assets/personal-centers/partner.png" },
 };
-export function InvitationProvider({ children, empty = false }: PropsWithChildren<{ empty?: boolean }>) {
+export function InvitationProvider({ children }: PropsWithChildren) {
   const [selected, select] = useState<InvitationType>("parent");
   const [posterOpen, setPosterOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
-  const { invitedUsers, rewardMonths, voucherAmount } = empty ? { invitedUsers: [], rewardMonths: 0, voucherAmount: 0 } : examplePromotionData;
-  const [rewards, setRewards] = useState<PromotionReward[]>(() => empty ? [] : examplePromotionData.rewards);
+  const { invitedUsers, rewardMonths, voucherAmount } = examplePromotionData;
+  const [rewards, setRewards] = useState<PromotionReward[]>(() => examplePromotionData.rewards);
   const rewardsRef = useRef(rewards);
   const [now, setNow] = useState(Date.now);
   const vouchers = rewards.filter((reward): reward is VoucherReward => reward.type === "voucher");

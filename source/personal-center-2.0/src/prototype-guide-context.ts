@@ -8,10 +8,8 @@ export type GuideSceneId =
   | "promotion-users" | "promotion-rewards"
   | "voucher-history-used" | "voucher-history-expired"
   | "poster-parent" | "poster-teacher" | "poster-partner"
-  | "application-regional" | "application-campus"
-  | "about" | "deletion-notice" | "deletion-blocked"
-  | "deletion-confirm" | "deletion-processing" | "deletion-unknown"
-  | "deletion-result" | "personal-guest" | "guest-registration";
+  | "application-regional" | "application-campus";
+
 export type GuideFacts = Record<string, string | number>;
 export type GuideScene = { id: GuideSceneId; facts: GuideFacts; layer: "page" | "overlay" };
 export const PrototypeGuideContext = createContext<{

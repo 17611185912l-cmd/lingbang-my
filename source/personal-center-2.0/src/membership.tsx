@@ -46,8 +46,8 @@ export function MemberBadge({ compact = false }: { compact?: boolean }) {
   return <span className={`member-badge${compact ? " is-compact" : ""}`}><SketchLogoIcon aria-hidden="true" />会员</span>;
 }
 
-export function MembershipProvider({ children, allowPreview = true }: PropsWithChildren<{ allowPreview?: boolean }>) {
-  const [membership, setMembership] = useState<Membership>(() => allowPreview ? initialMembership() : { status: "inactive", expiresAt: null });
+export function MembershipProvider({ children }: PropsWithChildren) {
+  const [membership, setMembership] = useState<Membership>(initialMembership);
   const [plan, setPlan] = useState<Plan>("month");
   const [sheet, showSheet] = useState<Sheet>(null);
   const [selectingCoupon, setSelectingCoupon] = useState(false);
