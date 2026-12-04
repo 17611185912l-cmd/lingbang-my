@@ -25,7 +25,7 @@
 .personal-scroll.mobile-page { top: 106px; bottom: 96px; background: #f6f7f9; }
 .personal-content { display: block; padding: 0; }
 .source-section { margin: 0; padding: 0; }
-.source-section img { display: block; width: 100%; height: auto; pointer-events: none; }
+.source-section img { display: block; width: 100%; height: auto; aspect-ratio: inherit; pointer-events: none; }
 .personal-card-title { margin: 0; font: 600 17px/24px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
 .source-services, .source-creator { position: relative; }
 .source-card-title { position: absolute; top: 34px; left: 8.533333%; color: #172b3a; pointer-events: none; }

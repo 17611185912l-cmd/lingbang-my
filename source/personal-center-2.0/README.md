@@ -27,4 +27,4 @@ npm run build
 公开预览：[个人中心2.0](https://17611185912l-cmd.github.io/lingbang-my/personal-center-2.0/)。仓库`17611185912l-cmd/lingbang-my`当前Pages来源为`codex/account-deletion-20261202`，本项目静态目录为`personal-center-2.0/`，源码快照为`source/personal-center-2.0/`。`npm run build:pages`生成子目录部署包`dist/github-pages/`；发布时保留仓库其他目录与内容，部署分支与文件校验清单见该目录的`release.json`。
 
 
-当前说明修订：2.0-docs-20261203-r10；49项需求、27个章节、20个页面/浮层场景、136条验收输入。
+当前说明修订：2.0-docs-20261204-r11；49项需求、27个章节、20个页面/浮层场景、137条验收输入。

@@ -8,11 +8,11 @@ import { VoucherHistory } from "./vouchers";
 import { CreatorApplication, CreatorApplicationProvider } from "./creator-application";
 import { PrototypeGuideProvider } from "./prototype-guide";
 import { useGuideScene } from "./prototype-guide-context";
+import { personalArtwork, type PersonalSectionImage } from "./personal-artwork";
 
-const asset = (name: string) => `/assets/invitation/${name}.svg`;
 // Preview state only; applying for affiliation does not activate this state.
 const CreatorPreviewContext = createContext(false);
-const sections: { image: string; label: string; title?: string }[] = [
+const sections: { image: PersonalSectionImage; label: string; title?: string }[] = [
   { image: 'services', title: '我的服务', label: '我的服务：我的需求，我的订单，我的收藏' },
   { image: 'creator', title: '创客中心', label: '创客中心，加入团队，解锁更多收益；申请加盟' },
   { image: 'settings', label: '修改资料，帮助中心，联系客服，清除缓存，关于领榜' },
@@ -21,13 +21,13 @@ const sections: { image: string; label: string; title?: string }[] = [
 function Navigation({ title, onBack }: { title?: string; onBack?: () => void }) {
   return <div className={`wechat-navigation${title ? " member-navigation" : ""}`} aria-label={title ?? "个人中心"}>
     {onBack && <button className="member-back" onClick={onBack} aria-label="返回上一页"><ChevronLeftIcon /></button>}
-    {title ? <h1 className="page-title member-page-title">{title}</h1> : <img className="page-title" src={asset('page-title')} alt="个人中心" draggable={false} />}
-    <img className="wechat-capsule" src={asset('miniprogram-capsule')} alt="微信小程序胶囊" draggable={false} />
+    {title ? <h1 className="page-title member-page-title">{title}</h1> : <img className="page-title" {...personalArtwork.pageTitle} alt="个人中心" draggable={false} />}
+    <img className="wechat-capsule" {...personalArtwork.capsule} alt="微信小程序胶囊" draggable={false} />
   </div>;
 }
 function BottomNavigation() {
   return <nav className="bottom-navigation" aria-label="首页，订单，消息，我的；我的已选中">
-    <img src={asset('bottom-tabs')} alt="" aria-hidden="true" draggable={false} />
+    <img {...personalArtwork.bottomTabs} alt="" aria-hidden="true" draggable={false} />
     <div className="bottom-order-item" aria-hidden="true"><FileTextIcon className="bottom-order-icon" /><span>订单</span></div>
   </nav>;
 }
@@ -82,8 +82,8 @@ function PersonalHome({ flow }: { flow: FlowControls }) {
   }, [creatorNotice]);
   return <><MobileScroll className="personal-scroll">
     <main className="personal-content" aria-hidden={flow.current.id !== "personal"} inert={flow.current.id !== "personal"}>
-      <section className="source-section source-profile" aria-label="唐小小，家长">
-        <img src={asset('profile')} alt="唐小小，家长；邀请码，切换" draggable={false} />
+      <section className="source-section source-profile" style={{ aspectRatio: "375 / 88" }} aria-label="唐小小，家长">
+        <img {...personalArtwork.profile} alt="唐小小，家长；邀请码，切换" draggable={false} />
         <ProfileMembership onOpen={() => flow.push(membershipScreen)} />
       </section>
       {creatorOpened ? <div className="personal-centers-grid" aria-label="创客中心与推广中心">
@@ -91,7 +91,14 @@ function PersonalHome({ flow }: { flow: FlowControls }) {
         <PromotionEntry paired onOpen={() => flow.push(promotionScreen)} onUsers={() => flow.push(promotionScreen)} onRewards={() => flow.push(rewardsScreen)} />
       </div> : <PromotionEntry onOpen={() => flow.push(promotionScreen)} onUsers={() => flow.push(promotionScreen)} onRewards={() => flow.push(rewardsScreen)} />}
       <PersonalInvitationEntries />
-      {sections.filter(section => !creatorOpened || section.image !== "creator").map(({ image, label, title }) => <section className={`source-section source-${image}`} key={image} aria-label={label}>{title && <h2 className="personal-card-title source-card-title">{title}</h2>}<img src={asset(image)} alt={label} draggable={false} />{image === "creator" && <button className="creator-apply-entry" type="button" aria-label="申请加盟" onClick={() => flow.push(creatorApplicationScreen)} />}</section>)}
+      {sections.filter(section => !creatorOpened || section.image !== "creator").map(({ image, label, title }) => {
+        const artwork = personalArtwork[image];
+        return <section className={`source-section source-${image}`} style={{ aspectRatio: `${artwork.width} / ${artwork.height}` }} key={image} aria-label={label}>
+          {title && <h2 className="personal-card-title source-card-title">{title}</h2>}
+          <img {...artwork} alt={label} draggable={false} />
+          {image === "creator" && <button className="creator-apply-entry" type="button" aria-label="申请加盟" onClick={() => flow.push(creatorApplicationScreen)} />}
+        </section>;
+      })}
     </main>
   </MobileScroll>
     {creatorNotice > 0 && creatorOpened && flow.current.id === "personal" && <div className="invitation-toast" role="status">进入创客中心</div>}
