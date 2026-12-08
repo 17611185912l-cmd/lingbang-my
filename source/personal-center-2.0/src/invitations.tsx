@@ -118,22 +118,11 @@ export function InvitationProgress() {
   </div>;
 }
 
-export function PersonalInvitationEntries() {
-  const { openPoster } = useInvitation();
-  return <section className="personal-invitation-entries" aria-label="邀请好友">
-    {([
-      { type: "teacher", label: "邀请老师" },
-      { type: "parent", label: "邀请家长" },
-      { type: "partner", label: "邀请合伙人" },
-    ] as const).map(({ type, label }) => <button type="button" key={type} onClick={() => openPoster(type)}><img src={invitations[type].icon} alt="" draggable={false} /><span>{label}</span></button>)}
-  </section>;
-}
-
-export function PromotionEntry({ paired = false, onOpen, onUsers, onRewards }: { paired?: boolean; onOpen: () => void; onUsers: () => void; onRewards: () => void }) {
+export function PromotionEntry({ onOpen, onUsers, onRewards }: { onOpen: () => void; onUsers: () => void; onRewards: () => void }) {
   const { eligibleCount, rewardMonths, voucherAmount } = useInvitation();
-  return <section className={`promotion-entry-section${paired ? " is-paired" : ""}`} aria-label="推广中心">
+  return <section className="promotion-entry-section" aria-label="推广中心">
     <div className="promotion-entry-card">
-      <div className="promotion-entry-title"><button className="promotion-entry-heading" onClick={onOpen}>{paired && <img className="personal-center-icon" src={invitations.partner.icon} alt="" draggable={false} />}<strong className="personal-card-title">推广中心</strong><ChevronRightIcon className="promotion-entry-chevron" aria-hidden="true" /></button></div>
+      <div className="promotion-entry-title"><button className="promotion-entry-heading" onClick={onOpen}><strong className="personal-card-title">推广中心</strong><ChevronRightIcon className="promotion-entry-chevron" aria-hidden="true" /></button></div>
       <div className="promotion-entry-stats">
         <button onClick={onUsers}><span>邀请人数</span><strong>{eligibleCount}<small>人</small></strong></button>
         <button onClick={onRewards}><span>累计会员奖励</span><strong>{rewardMonths}<small>个月</small></strong></button>
@@ -143,7 +132,7 @@ export function PromotionEntry({ paired = false, onOpen, onUsers, onRewards }: {
   </section>;
 }
 
-function InvitedUserRows({ users }: { users: InvitedUser[] }) {
+export function InvitedUserRows({ users }: { users: InvitedUser[] }) {
   return <ul className="promotion-user-list">{users.map((user) => <li key={user.id}>
     <div className="promotion-user-info"><div><strong>{user.name}</strong><span>{user.phone}</span></div><p>注册时间 {user.registeredAt}</p></div>
   </li>)}</ul>;
@@ -174,8 +163,33 @@ type PromotionCenterProps = {
   onVoucherHistory: () => void;
 };
 
+export function InvitationCallToAction() {
+  const { openPoster } = useInvitation();
+  return <button className="promotion-invite-entry" onClick={() => openPoster()}>
+    <span className="promotion-invite-icon"><GiftIcon /></span>
+    <span><strong>邀请好友，双重奖励</strong><small>每满 {promotionRules.membershipInviteTarget} 位有效新用户，得 {promotionRules.membershipMonths} 个月会员<br />每邀请 1 人，得 {promotionRules.voucherAmount} 元抵用券</small></span>
+    <em>去邀请<ChevronRightIcon /></em>
+  </button>;
+}
+
+export function PromotionRewardsContent({ onVoucherHistory }: { onVoucherHistory: () => void }) {
+  const { rewards, rewardMonths, voucherSummary, vouchers, now } = useInvitation();
+  const membershipRewards = rewards.filter(reward => reward.type === "membership");
+  const availableVouchers = vouchers.filter(voucher => getVoucherStatus(voucher, now) === "unused").sort((a, b) => a.expiresAt - b.expiresAt);
+  return <>
+    <section className="promotion-membership-rewards" aria-label="会员奖励" data-reward-section="membership">
+      <div className="promotion-reward-section-heading"><h2>会员</h2><span>累计 {rewardMonths} 个月</span></div>
+      <div className="promotion-record-card">{membershipRewards.length ? <MembershipRewardRows rewards={membershipRewards} /> : <PromotionEmpty type="rewards" />}</div>
+    </section>
+    <section className="promotion-available-vouchers" aria-label="可用抵用券" data-reward-section="vouchers">
+      <div className="promotion-reward-section-heading"><div><h2>抵用券</h2><span>{voucherSummary.unused} 张可用</span></div><button onClick={onVoucherHistory}>历史抵用券<ChevronRightIcon /></button></div>
+      <VoucherList vouchers={availableVouchers} />
+    </section>
+  </>;
+}
+
 export function PromotionCenter({ isCurrent = true, initialTab = "users", onVoucherHistory }: PromotionCenterProps) {
-  const { eligibleCount, rewardMonths, voucherAmount, voucherSummary, vouchers, now, invitedUsers, rewards, openPoster } = useInvitation();
+  const { eligibleCount, rewardMonths, voucherAmount, voucherSummary, vouchers, now, invitedUsers, rewards } = useInvitation();
   const [activeTab, setActiveTab] = useState(initialTab);
   const tabId = useId();
   const isUsers = activeTab === "users";
@@ -191,11 +205,7 @@ export function PromotionCenter({ isCurrent = true, initialTab = "users", onVouc
         <button onClick={() => setActiveTab("rewards")}><span>累计抵用券</span><strong>{voucherAmount}<small>元</small></strong></button>
       </div>
     </section>
-    <button className="promotion-invite-entry" onClick={() => openPoster()}>
-      <span className="promotion-invite-icon"><GiftIcon /></span>
-      <span><strong>邀请好友，双重奖励</strong><small>每满 {promotionRules.membershipInviteTarget} 位有效新用户，得 {promotionRules.membershipMonths} 个月会员<br />每邀请 1 人，得 {promotionRules.voucherAmount} 元抵用券</small></span>
-      <em>去邀请<ChevronRightIcon /></em>
-    </button>
+    <InvitationCallToAction />
     <div className="promotion-record-tabs" role="tablist" aria-label="推广明细">
       {(["users", "rewards"] as const).map((tab) => <button key={tab} id={`${tabId}-${tab}`} type="button" role="tab" aria-selected={activeTab === tab} aria-controls={`${tabId}-panel`} tabIndex={activeTab === tab ? 0 : -1} onClick={() => setActiveTab(tab)} onKeyDown={(event) => {
         const next = event.key === "ArrowRight" || event.key === "ArrowLeft" ? tab === "users" ? "rewards" : "users" : event.key === "Home" ? "users" : event.key === "End" ? "rewards" : null;
@@ -204,16 +214,7 @@ export function PromotionCenter({ isCurrent = true, initialTab = "users", onVouc
     </div>
     <MobileScroll key={activeTab} className="promotion-list-scroll">
       <div className="promotion-tab-panel" id={`${tabId}-panel`} role="tabpanel" aria-labelledby={`${tabId}-${activeTab}`}>
-        {isUsers ? <section className="promotion-record-card" aria-label="全部邀请用户">{invitedUsers.length ? <InvitedUserRows users={invitedUsers} /> : <PromotionEmpty type="users" />}</section> : <>
-          <section className="promotion-membership-rewards" aria-label="会员奖励">
-            <div className="promotion-reward-section-heading"><h2>会员</h2><span>累计 {rewardMonths} 个月</span></div>
-            <div className="promotion-record-card">{membershipRewards.length ? <MembershipRewardRows rewards={membershipRewards} /> : <PromotionEmpty type="rewards" />}</div>
-          </section>
-          <section className="promotion-available-vouchers" aria-label="可用抵用券">
-            <div className="promotion-reward-section-heading"><div><h2>抵用券</h2><span>{voucherSummary.unused} 张可用</span></div><button onClick={onVoucherHistory}>历史抵用券<ChevronRightIcon /></button></div>
-            <VoucherList vouchers={availableVouchers} />
-          </section>
-        </>}
+        {isUsers ? <section className="promotion-record-card" aria-label="全部邀请用户">{invitedUsers.length ? <InvitedUserRows users={invitedUsers} /> : <PromotionEmpty type="users" />}</section> : <PromotionRewardsContent onVoucherHistory={onVoucherHistory} />}
       </div>
     </MobileScroll>
   </main>;

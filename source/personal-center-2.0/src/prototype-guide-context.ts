@@ -6,6 +6,8 @@ export type GuideSceneId =
   | "purchase" | "purchase-success" | "support"
   | "purchase-coupons" | "purchase-processing" | "purchase-feedback"
   | "promotion-users" | "promotion-rewards"
+  | "creator-team" | "creator-income" | "creator-rewards"
+  | "creator-member" | "creator-revisit" | "creator-transfer" | "creator-cash-detail" | "creator-withdraw"
   | "voucher-history-used" | "voucher-history-expired"
   | "poster-parent" | "poster-teacher" | "poster-partner"
   | "application-regional" | "application-campus";

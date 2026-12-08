@@ -207,11 +207,6 @@
 .invitation-save-button:active { background: #edf5ef; }
 .invitation-save-button:disabled { opacity: .6; }
 
-.personal-invitation-entries { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 14px 18.77px 0; padding: 12px 8px; border-radius: 18px; background: #fff; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
-.personal-invitation-entries button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-width: 0; min-height: 80px; padding: 4px; border: 0; border-radius: 10px; background: transparent; color: #172b3a; font: 400 14px/21px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
-.personal-invitation-entries img { display: block; width: 44px; height: 40px; object-fit: contain; pointer-events: none; }
-.personal-invitation-entries button:active { background: #f3f8f5; }
-.phone-stage .device-screen .personal-invitation-entries button { cursor: pointer !important; }
 .promotion-entry-section { padding: 14px 18.77px 0; background: #f6f7f9; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
 .promotion-entry-card { overflow: hidden; padding: 0 19px; border-radius: 18px; background: #fff; color: #173f37; }
 .promotion-entry-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -223,31 +218,6 @@
 .promotion-entry-stats button > span { color: #809288; font-size: 11px; line-height: 17px; }
 .promotion-entry-stats button > strong { font-size: 22px; line-height: 26px; font-weight: 600; }
 .promotion-entry-stats strong small { margin-left: 5px; color: #597364; font-size: 11px; font-weight: 400; }
-/* Open creator state: paired first-row cards from the creator-center reference. */
-.personal-centers-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 10px; margin: 14px 18.77px 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
-.personal-center-card { min-width: 0; min-height: 150px; padding: 10px 12px 8px; border: 1px solid #e1eee8; border-radius: 16px; background: #fff; color: #233c35; }
-.personal-center-heading { display: flex; align-items: center; gap: 7px; color: #007c6b; white-space: nowrap; }
-.personal-center-heading img, .personal-center-icon { flex: none; width: 24px; height: 24px; object-fit: contain; }
-.creator-opened-entry { width: 100%; min-height: 24px; padding: 0; border: 0; background: transparent; text-align: left; font: inherit; }
-.creator-entry-chevron { flex: none; width: 14px; height: 14px; margin-left: auto; color: #91a8a5; }
-.creator-opened-entry:active { opacity: .7; }
-.phone-stage .device-screen .creator-opened-entry { cursor: pointer !important; }
-.creator-opened-stats { display: grid; gap: 4px; margin: 0; padding-top: 4px; }
-.creator-opened-stats dt { color: #74817b; font-size: 11px; line-height: 17px; }
-.creator-opened-stats dd { margin: 2px 0 0; font-size: 21px; line-height: 27px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.creator-opened-stats dd small { margin-left: 3px; color: #74817b; font-size: 11px; font-weight: 400; }
-.creator-income-stat dd { color: #d43e35; font-size: 18px; line-height: 25px; letter-spacing: -.6px; white-space: nowrap; }
-.promotion-entry-section.is-paired { min-width: 0; padding: 0; background: transparent; }
-.is-paired .promotion-entry-card { height: 100%; min-height: 150px; padding: 10px 12px 8px; border: 1px solid #edf2ee; border-radius: 16px; }
-.is-paired .promotion-entry-heading { min-width: 0; min-height: 24px; gap: 7px; padding: 0; white-space: nowrap; }
-.is-paired .promotion-entry-chevron { width: 14px; height: 14px; }
-.is-paired .promotion-entry-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 8px; padding: 4px 0 0; border: 0; }
-.is-paired .promotion-entry-stats button, .is-paired .promotion-entry-stats button + button { gap: 0; min-width: 0; padding: 0; border: 0; }
-.is-paired .promotion-entry-stats button:first-child { grid-column: 1 / -1; }
-.is-paired .promotion-entry-stats button > span { white-space: nowrap; }
-.is-paired .promotion-entry-stats button > strong { margin-top: 2px; font-size: 21px; line-height: 27px; white-space: nowrap; }
-.is-paired .promotion-entry-stats button:not(:first-child) > strong { font-size: 18px; line-height: 25px; }
-.is-paired .promotion-entry-stats strong small { margin-left: 3px; }
 .promotion-center-content { display: flex; flex-direction: column; height: 100%; padding: 18px 18.77px 0; color: #172b3a; background: #f6f7f9; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
 .promotion-center-content > :not(.promotion-list-scroll) { flex-shrink: 0; }
 .promotion-overview { padding: 14px 18px; border-radius: 17px; background: #103e39 url('/assets/membership/card-background.svg') center / cover no-repeat; color: #fff3d2; }

@@ -104,6 +104,7 @@ export default function PrototypeGuide({ scene }: { scene?: GuideScene }) {
         <a href={`${documentUrl}?v=${spec.metadata.revision}#${context.sections[0]}`} target="_blank" rel="noopener noreferrer">完整开发说明<ExternalLinkIcon /></a>
         <a href="/docs/原型开发与测试说明.md" download>下载Markdown</a>
         <a href="/docs/需求列表.md" download>下载需求列表</a>
+        <a href="/docs/创客与推广融合需求变更.md" download>下载需求变更</a>
         <button type="button" className="prototype-guide-return" onClick={() => window.scrollTo({ top: 0, behavior: "instant" })}>回到原型 ↑</button>
       </nav>
       <div className="prototype-guide-tabs" role="tablist" aria-label="说明内容">

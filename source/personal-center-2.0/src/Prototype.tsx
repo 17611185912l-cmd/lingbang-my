@@ -1,14 +1,15 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useState } from "react";
 import { createPortal } from "react-dom";
-import { FileTextIcon, ChevronLeftIcon, ChevronRightIcon } from "@radix-ui/react-icons";
+import { FileTextIcon, ChevronLeftIcon } from "@radix-ui/react-icons";
 import { FlowStack, MobileScroll, useKeyboard, type FlowControls, type FlowScreen } from "./mobile";
 import { MemberCenter, MembershipProvider, ProfileMembership, useMembership, dateLabel } from "./membership";
-import { InvitationProvider, PersonalInvitationEntries, PromotionCenter, PromotionEntry } from "./invitations";
+import { InvitationProvider, PromotionCenter, PromotionEntry } from "./invitations";
 import { VoucherHistory } from "./vouchers";
 import { CreatorApplication, CreatorApplicationProvider } from "./creator-application";
 import { PrototypeGuideProvider } from "./prototype-guide";
 import { useGuideScene } from "./prototype-guide-context";
 import { personalArtwork, type PersonalSectionImage } from "./personal-artwork";
+import { CreatorCenter, CreatorEntry, CreatorMemberDetail, CreatorProvider, type CreatorTarget } from "./creator-center";
 
 // Preview state only; applying for affiliation does not activate this state.
 const CreatorPreviewContext = createContext(false);
@@ -31,29 +32,31 @@ function BottomNavigation() {
     <div className="bottom-order-item" aria-hidden="true"><FileTextIcon className="bottom-order-icon" /><span>订单</span></div>
   </nav>;
 }
-function CreatorOpenedCard({ onOpen }: { onOpen: () => void }) {
-  return <section className="personal-center-card creator-opened-card" aria-labelledby="creator-opened-title">
-    <h2 className="personal-card-title" id="creator-opened-title"><button type="button" className="personal-center-heading creator-opened-entry" onClick={onOpen}><img src="/assets/personal-centers/card-team-green.png" alt="" draggable={false} />创客中心<ChevronRightIcon className="creator-entry-chevron" aria-hidden="true" /></button></h2>
-    <dl className="creator-opened-stats">
-      <div><dt>团队成员</dt><dd>87<small>人</small></dd></div>
-      <div className="creator-income-stat"><dt>累计收益</dt><dd>¥812,386.50</dd></div>
-    </dl>
-  </section>;
-}
 const membershipScreen: FlowScreen = {
   id: "membership", headerHeight: 44,
   header: (flow) => <Navigation title="会员中心" onBack={() => flow.canGoBack ? flow.pop() : flow.replace(homeScreen)} />,
-  render: (flow) => <MemberCenter onRewards={() => flow.push(rewardsScreen)} isCurrent={flow.current.id === "membership"} />,
+  render: flow => <MembershipPage flow={flow} />,
 };
-function createPromotionScreen(initialTab: "users" | "rewards"): FlowScreen {
+function MembershipPage({ flow }: { flow: FlowControls }) {
+  const opened = useContext(CreatorPreviewContext);
+  return <MemberCenter onRewards={() => flow.push(createCenterScreen({ tab: "rewards", reward: "membership" }, opened))} isCurrent={flow.current.id === "membership"} />;
+}
+function CenterPage({ flow, target, creatorMode }: { flow: FlowControls; target: CreatorTarget; creatorMode: boolean }) {
+  const isCurrent = flow.current.id === "promotion";
+  return creatorMode ? <CreatorCenter target={target} isCurrent={isCurrent} onMember={id => flow.push(createMemberScreen(id))} onVoucherHistory={() => flow.push(voucherHistoryScreen)} /> : <PromotionCenter initialTab={target.tab === "rewards" ? "rewards" : "users"} isCurrent={isCurrent} onVoucherHistory={() => flow.push(voucherHistoryScreen)} />;
+}
+function createMemberScreen(id: string): FlowScreen {
+  return { id: `creator-member-${id}`, headerHeight: 44, header: flow => <Navigation title="成员详情" onBack={flow.pop} />, render: flow => <CreatorMemberDetail memberId={id} isCurrent={flow.current.id === `creator-member-${id}`} /> };
+}
+function createCenterScreen(target: CreatorTarget = {}, creatorMode = false): FlowScreen {
   return {
     id: "promotion", headerHeight: 44,
-    header: (flow) => <Navigation title="推广中心" onBack={() => flow.canGoBack ? flow.pop() : flow.replace(homeScreen)} />,
-    render: (flow) => <PromotionCenter initialTab={initialTab} isCurrent={flow.current.id === "promotion"} onVoucherHistory={() => flow.push(voucherHistoryScreen)} />,
+    header: flow => <Navigation title={creatorMode ? "创客中心" : "推广中心"} onBack={() => flow.canGoBack ? flow.pop() : flow.replace(homeScreen)} />,
+    render: flow => <CenterPage flow={flow} target={target} creatorMode={creatorMode} />,
   };
 }
-const promotionScreen = createPromotionScreen("users");
-const rewardsScreen = createPromotionScreen("rewards");
+const promotionScreen = createCenterScreen({ tab: "team" });
+const rewardsScreen = createCenterScreen({ tab: "rewards", reward: "membership" });
 const voucherHistoryScreen: FlowScreen = {
   id: "voucher-history", headerHeight: 44,
   header: (flow) => <Navigation title="历史抵用券" onBack={() => flow.canGoBack ? flow.pop() : flow.replace(rewardsScreen)} />,
@@ -74,23 +77,13 @@ function PersonalHome({ flow }: { flow: FlowControls }) {
   const creatorOpened = useContext(CreatorPreviewContext);
   const { membership } = useMembership();
   useGuideScene(creatorOpened ? "personal-open" : "personal-closed", flow.current.id === "personal", { 会员状态: membership.status, 有效期: dateLabel(membership.expiresAt) || "未开通", 创客状态: creatorOpened ? "已开通（演示）" : "未开通", 底部导航: "我的已选中" });
-  const [creatorNotice, setCreatorNotice] = useState(0);
-  useEffect(() => {
-    if (!creatorNotice) return;
-    const timer = window.setTimeout(() => setCreatorNotice(0), 2400);
-    return () => window.clearTimeout(timer);
-  }, [creatorNotice]);
   return <><MobileScroll className="personal-scroll">
     <main className="personal-content" aria-hidden={flow.current.id !== "personal"} inert={flow.current.id !== "personal"}>
       <section className="source-section source-profile" style={{ aspectRatio: "375 / 88" }} aria-label="唐小小，家长">
         <img {...personalArtwork.profile} alt="唐小小，家长；邀请码，切换" draggable={false} />
         <ProfileMembership onOpen={() => flow.push(membershipScreen)} />
       </section>
-      {creatorOpened ? <div className="personal-centers-grid" aria-label="创客中心与推广中心">
-        <CreatorOpenedCard onOpen={() => setCreatorNotice(current => current + 1)} />
-        <PromotionEntry paired onOpen={() => flow.push(promotionScreen)} onUsers={() => flow.push(promotionScreen)} onRewards={() => flow.push(rewardsScreen)} />
-      </div> : <PromotionEntry onOpen={() => flow.push(promotionScreen)} onUsers={() => flow.push(promotionScreen)} onRewards={() => flow.push(rewardsScreen)} />}
-      <PersonalInvitationEntries />
+      {creatorOpened ? <CreatorEntry onOpen={target => flow.push(createCenterScreen(target, true))} /> : <PromotionEntry onOpen={() => flow.push(promotionScreen)} onUsers={() => flow.push(promotionScreen)} onRewards={() => flow.push(rewardsScreen)} />}
       {sections.filter(section => !creatorOpened || section.image !== "creator").map(({ image, label, title }) => {
         const artwork = personalArtwork[image];
         return <section className={`source-section source-${image}`} style={{ aspectRatio: `${artwork.width} / ${artwork.height}` }} key={image} aria-label={label}>
@@ -101,7 +94,6 @@ function PersonalHome({ flow }: { flow: FlowControls }) {
       })}
     </main>
   </MobileScroll>
-    {creatorNotice > 0 && creatorOpened && flow.current.id === "personal" && <div className="invitation-toast" role="status">进入创客中心</div>}
   </>;
 }
 function PersonalPrototype() {
@@ -122,7 +114,7 @@ function PersonalPrototype() {
         <span>创客中心</span><span className="creator-demo-state">{creatorOpened ? "已开通" : "未开通"}</span><span className="creator-demo-track" aria-hidden="true"><span /></span>
       </button>
     </aside>, document.body)}
-    <div className="invitation-screen" aria-label="领榜个人中心原型"><InvitationProvider><MembershipProvider><CreatorApplicationProvider><FlowStack initial={homeScreen} /></CreatorApplicationProvider></MembershipProvider></InvitationProvider></div>
+    <div className="invitation-screen" aria-label="领榜个人中心原型"><InvitationProvider><MembershipProvider><CreatorProvider><CreatorApplicationProvider><FlowStack initial={homeScreen} /></CreatorApplicationProvider></CreatorProvider></MembershipProvider></InvitationProvider></div>
   </CreatorPreviewContext.Provider>;
 }
 export default function Prototype() {
