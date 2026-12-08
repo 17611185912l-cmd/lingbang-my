@@ -6,6 +6,9 @@ import logout from "/assets/invitation/logout.svg?raw";
 import pageTitle from "/assets/invitation/page-title.svg?raw";
 import capsule from "/assets/invitation/miniprogram-capsule.svg?raw";
 import bottomTabs from "/assets/invitation/bottom-tabs.svg?raw";
+import membershipOpen from "/assets/membership/profile-membership-open.svg?raw";
+import membershipStatus from "/assets/membership/profile-membership-status.svg?raw";
+import membershipRenew from "/assets/membership/profile-membership-renew.svg?raw";
 
 // Bundle the small, critical artwork with the page so independent image requests
 // cannot leave whole sections missing. Dimensions also reserve space while decoding.
@@ -19,6 +22,9 @@ export const personalArtwork = {
   pageTitle: { src: svgSource(pageTitle), width: 75, height: 22 },
   capsule: { src: svgSource(capsule), width: 87, height: 32 },
   bottomTabs: { src: svgSource(bottomTabs), width: 375, height: 56 },
+  membershipOpen: { src: svgSource(membershipOpen), width: 343, height: 44 },
+  membershipStatus: { src: svgSource(membershipStatus), width: 79, height: 17 },
+  membershipRenew: { src: svgSource(membershipRenew), width: 343, height: 44 },
 };
 
 export type PersonalSectionImage = "services" | "creator" | "settings" | "logout";

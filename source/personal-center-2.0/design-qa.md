@@ -1,3 +1,12 @@
+# 个人中心会员入口 · r39 核验
+
+- 图稿为本轮附件《Frame 1216510770.svg》（148 × 17）及《Group 1216510660.svg》（343 × 44）。以 1280 × 1150 的 T3 浏览器视口截取 440 × 956 的手机画布，将图稿按内容宽度等比缩放后并排比较。[有效会员截图](/Users/ludi/.t3/userdata/browser-artifacts/browser-screenshot-localhost-mxea9lqg-2ec62c56.png) · [未开通会员截图](/Users/ludi/.t3/userdata/browser-artifacts/browser-screenshot-localhost-mxea6yfx-87a0fe1e.png) · [局部对照](/tmp/lingbang-profile-membership-compare.png)
+- 未开通通栏使用原图稿，图标、圆角、颜色和文案保持图稿样式。实测通栏为 402.45 × 51.63，与推广中心卡左右对齐。旧资料区按钮已移除。
+- 有效会员沿用原图稿的橙色标识及「有效期至」，将图稿中的日期换成会员状态返回的日期。调整了动态日期的字间距及与前缀的距离，复查无截断。
+- 390 × 844 下两种状态均无横向溢出。已验证三个状态的入口、模拟开通后回首页更新日期、到期续费通栏位于创客中心卡上方，预览无控制台错误。运行时完整性、说明同源校验、TypeScript、21 项业务测试和构建通过。
+
+final result: passed
+
 # 个人中心创客卡 · r32 核验
 
 图稿为《已开通 · 收益概览.svg》，尺寸 343 × 210。已开通创客的个人中心在 539 × 1108 宿主视口以 DPR 1 渲染。实测卡宽 402.47px、高 246px，三个统计块等宽。对照图将 SVG 和浏览器中的卡片裁切至同等宽度，并排检查文字、间距、对齐和颜色。[SVG 图稿](/Users/ludi/.t3/userdata/attachments/mcp-launch-a3a54d3edf2ce913da9f3d5306dbee79ca75dc264dcaff5cd70c922889a2b9b3-db2be34b-6011-450c-bd3b-8a0c3da93610-svg.svg) · [浏览器截图](/Users/ludi/.t3/userdata/browser-artifacts/browser-screenshot-localhost-mxcwa9ve-21624fe3.png) · [并排对照](/var/folders/w5/__rk_8qs1_55rny6sn1t0pcw0000gn/T/lingbang-income-reference-89454523/comparison.png)

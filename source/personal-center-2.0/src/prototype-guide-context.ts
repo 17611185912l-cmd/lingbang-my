@@ -2,8 +2,8 @@ import { createContext, useContext, useEffect, useId } from "react";
 
 export type GuideSceneId =
   | "personal-closed" | "personal-open"
-  | "membership-inactive" | "membership-active" | "membership-expired"
-  | "purchase" | "purchase-success" | "support"
+  | "membership-inactive" | "membership-expired"
+  | "purchase" | "purchase-success"
   | "purchase-coupons" | "purchase-processing" | "purchase-feedback"
   | "promotion-users" | "promotion-rewards"
   | "creator-team" | "creator-income" | "creator-rewards"

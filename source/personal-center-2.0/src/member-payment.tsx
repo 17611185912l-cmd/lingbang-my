@@ -12,7 +12,6 @@ type Props = {
   price: string;
   title: string;
   unit: string;
-  active: boolean;
   selecting: boolean;
   scenario: MemberPaymentScenario;
   onSelecting: (selecting: boolean) => void;
@@ -20,7 +19,7 @@ type Props = {
   onCancel: () => void;
 };
 
-export function MemberPayment({ price, title, unit, active, selecting, scenario, onSelecting, onSuccess, onCancel }: Props) {
+export function MemberPayment({ price, title, unit, selecting, scenario, onSelecting, onSuccess, onCancel }: Props) {
   const { vouchers, now, redeemForMembership } = useInvitation();
   const [selected, setSelected] = useState<string[]>([]);
   const [draft, setDraft] = useState<string[]>([]);
@@ -86,7 +85,7 @@ export function MemberPayment({ price, title, unit, active, selecting, scenario,
     <div className="checkout-plan"><span>{title}</span><strong>¥{price}<small> / {unit}</small></strong></div>
     <button className="checkout-voucher-entry" disabled={busy.current} onClick={() => { setDraft(selected); setError(""); onSelecting(true); }}><span>优惠券</span><span>{quote.error ? "请重新选择" : selected.length ? `已选${selected.length}张 · -¥${paymentMoney(quote.discountFen)}` : eligible.length ? `${eligible.length}张可用` : "暂无可用"}<ChevronRightIcon /></span></button>
     <dl className="checkout-amounts"><div><dt>原价</dt><dd>¥{paymentMoney(originalFen)}</dd></div><div><dt>优惠券抵扣</dt><dd className="checkout-discount">-¥{paymentMoney(quote.discountFen)}</dd></div><div className="checkout-total"><dt>实付金额</dt><dd>¥{paymentMoney(quote.payableFen)}</dd></div></dl>
-    <p className="checkout-renewal">{active ? "当前会员有效期将顺延。" : "开通后立即生效。"}</p>
+    <p className="checkout-renewal">开通后立即生效。</p>
     {(error || quote.error) && <p className="checkout-error" role="alert">{error || quote.error}</p>}
     <p className="prototype-notice">原型演示：模拟支付不会真实扣费，会员和用券状态仅本次预览生效。</p>
     <button className="member-primary checkout-pay" disabled={status === "paying" || Boolean(quote.error)} onClick={pay}>{status === "paying" ? "模拟支付中…" : `${status === "failed" || status === "cancelled" ? "重试模拟支付" : quote.payableFen === 0 ? "确认模拟开通" : "模拟支付"} · ¥${paymentMoney(quote.payableFen)}`}</button>

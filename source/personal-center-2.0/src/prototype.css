@@ -5,7 +5,9 @@
 /* Preview controls stay outside the product's phone screen. */
 .creator-demo-controls { position: fixed; z-index: 100; top: var(--prototype-tools-top, 16px); left: var(--prototype-tools-left, calc(50% + 236px)); right: auto; display: flex; align-items: center; gap: 12px; padding: 5px 7px 5px 14px; border: 1px solid #dfe5e2; border-radius: 10px; background: #fff; color: #304d44; box-shadow: 0 3px 12px #203b2d08; font: 500 13px/20px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
 .creator-demo-label { color: #86948d; font-size: 12px; }
+.creator-demo-switches { display: grid; gap: 4px; }
 .creator-demo-switch { display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 6px 7px; border: 0; border-radius: 6px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.creator-demo-switch > span:first-child { margin-right: auto; white-space: nowrap; }
 .creator-demo-switch:hover { background: #f3f7f5; }
 .creator-demo-switch:focus-visible { outline: 2px solid #008c77; outline-offset: 2px; }
 .creator-demo-state { min-width: 39px; color: #87958e; font-size: 12px; }
@@ -72,8 +74,15 @@
 .device-screen[data-device="pixel-10"] .bottom-navigation { height: 64px; }
 @media (max-width: 980px) {
   .creator-demo-controls { top: 12px; left: auto; right: 12px; }
+  .creator-demo-switches { display: flex; }
+  .creator-demo-switch { gap: 6px; }
   .phone-stage { top: 72px; height: calc(100% - 72px); display: flex; flex-direction: column; padding: 16px 0 24px; overflow-y: auto; }
   .phone-stage .phone-scale-box { flex: none; margin-block: auto; }
+}
+@media (max-width: 360px) {
+  .creator-demo-controls { gap: 4px; padding-inline: 7px; }
+  .creator-demo-switches { gap: 0; }
+  .creator-demo-switch { gap: 4px; padding-inline: 5px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .creator-demo-track, .creator-demo-track > span { transition: none; }
@@ -95,14 +104,14 @@
 .member-page-title { margin: 0; width: auto; white-space: nowrap; color: #172b3a; font: 600 17px/22px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
 .member-back { position: absolute; top: 66px; left: 9px; display: grid; place-items: center; width: 40px; height: 38px; padding: 0; border: 0; background: transparent; color: #172b3a; pointer-events: auto; }
 .member-back svg { width: 24px; height: 24px; }
-.profile-membership-status { position: absolute; top: 57px; left: 21.45%; display: flex; align-items: center; gap: 10px; color: #4e5f6f; font: 400 13px/20px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
-.profile-membership-status button { display: flex; align-items: center; padding: 0; border: 0; background: transparent; color: #93692e; font-size: 12px; }
-.profile-membership-status button svg { width: 12px; height: 12px; }
-.profile-member-badge { flex: none; }
-.member-badge { display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 5px 9px; border: 1px solid #e3c990; border-radius: 6px; color: #80561c; background: #f8e9c5; font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap; }
-.member-badge svg { width: 16px; height: 16px; }
-.member-badge.is-compact { padding: 2px 6px; font-size: 11px; line-height: 15px; }
-.member-badge.is-compact svg { width: 13px; height: 13px; }
+.profile-membership-validity, .profile-membership-banner { padding: 0; border: 0; background: transparent; }
+.profile-membership-validity { position: absolute; top: 55.5%; left: 21.45%; display: flex; align-items: center; gap: 5px; color: #4e5f6f; font: 400 14px/20px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; letter-spacing: .35px; white-space: nowrap; }
+.source-profile .profile-membership-validity img { width: auto; height: 20px; aspect-ratio: auto; }
+.profile-membership-banner { position: relative; display: block; width: calc(100% - 37.54px); margin: 0 auto; aspect-ratio: 343 / 44; border-radius: 14px; }
+.profile-membership-banner img { display: block; width: 100%; height: auto; pointer-events: none; }
+.profile-membership-message, .profile-membership-action { position: absolute; top: 50%; transform: translateY(-50%); font: 400 16px/22px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+.profile-membership-message { left: 14%; color: #e7fffc; }
+.profile-membership-action { right: 11.4%; color: #fff; font-weight: 600; }
 .member-scroll { background: #f6f7f9; }
 .member-center-content { padding: 18px 18.77px calc(var(--mobile-safe-area-height) + 24px); color: #172b3a; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
 .member-introduction { overflow: hidden; border-radius: 20px; background: #fff; }
@@ -110,7 +119,6 @@
 .member-benefits-panel { padding: 20px 19px 22px; }
 .member-identity-name { display: flex; align-items: center; gap: 8px; margin: 0; color: #fff3d2; font-size: 18px; line-height: 26px; font-weight: 600; white-space: nowrap; }
 .member-identity-name svg { flex: none; width: 22px; height: 22px; }
-.member-identity-status { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; color: #eee9cf; font-size: 11px; line-height: 17px; white-space: nowrap; }
 .member-inactive-label { display: inline-block; padding: 3px 10px; border-radius: 12px; background: #ffffff20; color: #fff3d2; }
 .member-panel { margin-top: 16px; padding: 20px 19px; border-radius: 20px; background: #fff; }
 .member-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -120,8 +128,6 @@
 .member-benefit-icon { display: block; flex: none; width: 48px; height: 48px; }
 .member-benefit-row h3 { margin: 0 0 6px; font-size: 16px; font-weight: 600; line-height: 23px; }
 .member-benefit-row p { color: #425565; font-size: 12px; line-height: 20px; }
-.member-inline-button { display: inline-flex; align-items: center; flex: none; gap: 0; margin-left: auto; padding: 5px 0; border: 0; background: none; color: #008b77; font-size: 12px; }
-.member-inline-button svg { width: 13px; height: 13px; }
 .member-acquisition { padding: 18px 19px 20px; }
 .member-acquisition-method { margin-top: 16px; }
 .member-method-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -164,25 +170,21 @@
 .checkout-benefits svg { width: 16px; height: 16px; color: #009f87; }
 .member-sheet-content p.prototype-notice { margin: 13px 0 18px; padding: 10px 12px; border-radius: 9px; background: #f5f6f8; color: #7b8791; font-size: 11px; line-height: 19px; }
 .member-sheet-content > .member-text-button { width: 100%; margin-top: 12px; font-size: 13px; }
-.invite-sheet-icon, .success-icon { display: block; width: 42px; height: 42px; margin: 5px auto 17px; color: #009f87; }
-.invite-sheet-icon svg { width: 42px; height: 42px; }
+.success-icon { display: block; width: 42px; height: 42px; margin: 5px auto 17px; color: #009f87; }
 .membership-success { padding-top: 10px; text-align: center; }
 .phone-stage .device-screen button:focus-visible { outline: 2px solid #008c77 !important; outline-offset: 3px; }
-.phone-stage .device-screen .profile-member-badge,
+.phone-stage .device-screen .profile-membership-banner,
 .phone-stage .device-screen .member-primary,
 .phone-stage .device-screen .member-plan,
 .phone-stage .device-screen .member-back,
-.phone-stage .device-screen .member-inline-button,
 .phone-stage .device-screen .member-invite-button,
-.phone-stage .device-screen .member-text-button,
-.phone-stage .device-screen .profile-membership-status button { cursor: pointer !important; }
+.phone-stage .device-screen .member-text-button { cursor: pointer !important; }
 
 /* Membership colors and benefit artwork follow the supplied 开通.svg. */
 .member-navigation { background: #fff; }
 .device-screen:has(.member-navigation) .status-bar { background: #fff; }
 .member-benefit-icon img { display: block; width: 100%; height: 100%; }
 .member-benefit-row + .member-benefit-row { margin-top: 21px; padding-top: 21px; border-top: 1px solid #edf2f0; }
-.member-identity .member-badge { border-color: #e8d59e; background: #f6e7bc; color: #14574b; border-radius: 12px; }
 .member-primary:hover { background: #00a68f; }
 .member-primary:active { background: #008f7a; }
 .member-plan:active, .member-invite-button:active { background: #dceee5; }

@@ -1,8 +1,8 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { FileTextIcon, ChevronLeftIcon } from "@radix-ui/react-icons";
 import { FlowStack, MobileScroll, useKeyboard, type FlowControls, type FlowScreen } from "./mobile";
-import { MemberCenter, MembershipProvider, ProfileMembership, useMembership, dateLabel } from "./membership";
+import { MemberCenter, MembershipProvider, ProfileMembershipEntry, ProfileMembershipStatus, useMembership, dateLabel } from "./membership";
 import { InvitationProvider, PromotionCenter, PromotionEntry } from "./invitations";
 import { VoucherHistory } from "./vouchers";
 import { CreatorApplication, CreatorApplicationProvider } from "./creator-application";
@@ -39,7 +39,15 @@ const membershipScreen: FlowScreen = {
 };
 function MembershipPage({ flow }: { flow: FlowControls }) {
   const opened = useContext(CreatorPreviewContext);
-  return <MemberCenter onRewards={() => flow.push(createCenterScreen({ tab: "rewards", reward: "membership" }, opened))} isCurrent={flow.current.id === "membership"} />;
+  const { membership } = useMembership();
+  const isCurrent = flow.current.id === "membership";
+  const active = membership.status === "active";
+  const { pop } = flow;
+  useEffect(() => {
+    if (active && isCurrent) pop();
+  }, [active, isCurrent, pop]);
+  if (active) return null;
+  return <MemberCenter onRewards={() => flow.push(createCenterScreen({ tab: "rewards", reward: "membership" }, opened))} isCurrent={isCurrent} />;
 }
 function CenterPage({ flow, target, creatorMode }: { flow: FlowControls; target: CreatorTarget; creatorMode: boolean }) {
   const isCurrent = flow.current.id === "promotion";
@@ -81,8 +89,9 @@ function PersonalHome({ flow }: { flow: FlowControls }) {
     <main className="personal-content" aria-hidden={flow.current.id !== "personal"} inert={flow.current.id !== "personal"}>
       <section className="source-section source-profile" style={{ aspectRatio: "375 / 88" }} aria-label="唐小小，家长">
         <img {...personalArtwork.profile} alt="唐小小，家长；邀请码，切换" draggable={false} />
-        <ProfileMembership onOpen={() => flow.push(membershipScreen)} />
+        <ProfileMembershipStatus />
       </section>
+      <ProfileMembershipEntry onOpen={() => flow.push(membershipScreen)} />
       {creatorOpened ? <CreatorEntry onOpen={target => flow.push(createCenterScreen(target, true))} /> : <PromotionEntry onOpen={() => flow.push(promotionScreen)} onUsers={() => flow.push(promotionScreen)} onRewards={() => flow.push(rewardsScreen)} />}
       {sections.filter(section => !creatorOpened || section.image !== "creator").map(({ image, label, title }) => {
         const artwork = personalArtwork[image];
@@ -96,6 +105,24 @@ function PersonalHome({ flow }: { flow: FlowControls }) {
   </MobileScroll>
   </>;
 }
+function PreviewSwitch({ label, checked, onToggle }: { label: string; checked: boolean; onToggle: () => void }) {
+  return <button type="button" className="creator-demo-switch" role="switch" aria-label={`演示${label}开通状态`} aria-checked={checked} onClick={onToggle}>
+    <span>{label}</span><span className="creator-demo-state">{checked ? "已开通" : "未开通"}</span><span className="creator-demo-track" aria-hidden="true"><span /></span>
+  </button>;
+}
+
+function PreviewControls({ creatorOpened, toggleCreator }: { creatorOpened: boolean; toggleCreator: () => void }) {
+  const { membership, togglePreviewMembership } = useMembership();
+  const keyboard = useKeyboard();
+  return createPortal(<aside className="creator-demo-controls" aria-label="演示设置">
+    <span className="creator-demo-label">演示</span>
+    <div className="creator-demo-switches">
+      <PreviewSwitch label="创客中心" checked={creatorOpened} onToggle={toggleCreator} />
+      <PreviewSwitch label="会员" checked={membership.status === "active"} onToggle={() => { keyboard.hide(); togglePreviewMembership(); }} />
+    </div>
+  </aside>, document.body);
+}
+
 function PersonalPrototype() {
   const [creatorOpened, setCreatorOpened] = useState(() => new URLSearchParams(window.location.search).get("creator") === "open");
   const keyboard = useKeyboard();
@@ -108,13 +135,14 @@ function PersonalPrototype() {
     setCreatorOpened(next);
   };
   return <CreatorPreviewContext.Provider value={creatorOpened}>
-    {createPortal(<aside className="creator-demo-controls" aria-label="演示设置">
-      <span className="creator-demo-label">演示</span>
-      <button type="button" className="creator-demo-switch" role="switch" aria-label="演示创客中心开通状态" aria-checked={creatorOpened} onClick={toggleCreator}>
-        <span>创客中心</span><span className="creator-demo-state">{creatorOpened ? "已开通" : "未开通"}</span><span className="creator-demo-track" aria-hidden="true"><span /></span>
-      </button>
-    </aside>, document.body)}
-    <div className="invitation-screen" aria-label="领榜个人中心原型"><InvitationProvider><MembershipProvider><CreatorProvider><CreatorApplicationProvider><FlowStack initial={homeScreen} /></CreatorApplicationProvider></CreatorProvider></MembershipProvider></InvitationProvider></div>
+    <div className="invitation-screen" aria-label="领榜个人中心原型">
+      <InvitationProvider>
+        <MembershipProvider>
+          <PreviewControls creatorOpened={creatorOpened} toggleCreator={toggleCreator} />
+          <CreatorProvider><CreatorApplicationProvider><FlowStack initial={homeScreen} /></CreatorApplicationProvider></CreatorProvider>
+        </MembershipProvider>
+      </InvitationProvider>
+    </div>
   </CreatorPreviewContext.Provider>;
 }
 export default function Prototype() {
